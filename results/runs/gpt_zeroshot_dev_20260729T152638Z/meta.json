@@ -1,0 +1,29 @@
+{
+  "created_utc": "2026-07-29T15:26:38.665257+00:00",
+  "git_commit": "1d75141aeb6b7e013a136cab7e097d727dda14c2",
+  "python": "3.11.15",
+  "condition": "gpt_zeroshot",
+  "family": "llm",
+  "n": 5,
+  "limit": 5,
+  "dry_run": false,
+  "provider": "openai",
+  "model": "gpt-5.6-terra",
+  "subset": "rw",
+  "split": "dev",
+  "shots": 0,
+  "temperature": null,
+  "temperature_note": "no sampling parameters sent; provider-managed decoding (protocol amendment 2026-07-29, see bt_eval/llm.py)",
+  "max_output_tokens": 32,
+  "prompt_template": {
+    "file": "prompts\\template_v1.md",
+    "sha256": "41374641ae51a21c7bca0ccc199b974373b3885cfc4314f1662e92eee4275939"
+  },
+  "fewshot": null,
+  "seed": 42,
+  "tokens_in_total": 1158,
+  "tokens_out_total": 96,
+  "cache_hits": 0,
+  "parse_failures": 1,
+  "latency_ms_values": "per-call in calls.csv"
+}

@@ -14,15 +14,30 @@ vader:
   neg_threshold: -0.05
 
 llm:
-  temperature: 0.0
+  # Protocol amendment 2026-07-29: both pinned checkpoints reject a user-set
+  # temperature (OpenAI: only the default is supported; Anthropic: parameter
+  # deprecated). null means no sampling parameters are sent; decoding stability
+  # is measured via scripts/05_run_llm.py --repeats. See bt_eval/llm.py.
+  temperature: null
+  # Reasoning pinned off 2026-07-29 (amendment 2, see bt_eval/llm.py): GPT-5.6
+  # defaults to medium reasoning effort billed inside the completion budget;
+  # Sonnet 5 runs adaptive thinking by default. Single-label judgment task,
+  # non-reasoning anchor comparisons, controlled cost and latency.
+  openai_reasoning_effort: none
+  anthropic_thinking: disabled
   few_shot_k: 5
   prompt_template: prompts/template_v1.md   # the version used is recorded per-run in meta.json
   fewshot_file: prompts/fewshot_k5.jsonl
-  max_output_tokens: 32
-  # Exact checkpoint IDs are pinned at Phase 2 start (deprecation/pricing may force
-  # substitution; the Exposé provides for this) and recorded per-run in meta.json.
-  openai_model: "TBD-at-phase-2"
-  anthropic_model: "TBD-at-phase-2"
+  max_output_tokens: 64
+  # Checkpoints pinned 2026-07-29: the balanced tier of each provider's current
+  # family, the role GPT-4o and Claude Sonnet held when the comparison was designed.
+  # Prices per MTok in/out (verified against the official pricing pages that day),
+  # for the H2 cost table:
+  #   gpt-5.6-terra:   $1.25 / $7.50
+  #   claude-sonnet-5: $2 / $10 introductory through 2026-08-31 (list $3 / $15);
+  #   the cost table reports the billed price and notes the list price.
+  openai_model: "gpt-5.6-terra"
+  anthropic_model: "claude-sonnet-5"
 
 reference:
   # Published anchors the Results chapter compares against.

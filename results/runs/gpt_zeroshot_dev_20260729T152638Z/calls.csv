@@ -1,0 +1,6 @@
+sentence_id,prompt_sha256,cache_hit,latency_ms,tokens_in,tokens_out,parse_ok,label
+allsides_3447_1422_11_Ted Cruz_88_92,0fe9803cafa59cba5924aa2ffd25e30a6a2042b1ad506a9a037d8eb234627270,0,4202,183,8,1,neutral
+polusa_v1_59488606_-1_30_Dr. Sidney J. Blair_1_3,73b4e0bc37e666e87baa99edbb8d9a50097e85d1410e87badd61859974747811,0,858,174,8,1,positive
+polusa_v1_4678416_-1_30_John Miller_149_155,63c51df3a6a7e2f5d99d3939a6638b039b38e34582fa100bb537bdaf35753571,0,922,187,8,1,neutral
+allsides_775_313_30_Reince Priebus_31_38,373926b3f3ba4df317ff30f2ed0921b077564cab119f9db4555af89c62c8b63a,0,860,206,8,1,negative
+allsides_775_313_30_President Donald Trump_5_10,996a0883c0beb448b83c625eb2713573e3721dad9d09b4d9d668cc5de6c529fc,0,1608,408,64,0,neutral

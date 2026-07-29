@@ -7,7 +7,15 @@
   split with seed 42 — one per class in fixed label order, two more uniformly
   from the remainder, order shuffled once with the same seed. Same order for
   every call; each exemplar keeps its `sentence_id` for provenance.
-- Temperature 0. Output constrained to a JSON label (positive | neutral | negative).
+- Sampling: no parameters are sent. The protocol originally fixed temperature
+  at 0; both 2026 checkpoints reject the parameter (amendment recorded in
+  `bt_eval/llm.py`, 2026-07-29), so decoding is provider-managed and stability
+  is measured instead: `05_run_llm.py --repeats` runs cache-bypassed repeat
+  passes on the validation split and reports agreement across passes. Model
+  reasoning is pinned off on both providers (GPT: reasoning effort none;
+  Claude: thinking disabled): a single-label judgment task, compared against
+  anchor papers whose models did not reason.
+- Output constrained to a JSON label (positive | neutral | negative).
 - Prompt development happens on `rw/dev.jsonl` (343 instances) only. After the
   freeze, templates are never edited; a change means a new versioned file and a rerun.
 - Files here are code: version-controlled, cited by filename + git commit in the thesis.

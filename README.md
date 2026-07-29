@@ -49,7 +49,7 @@ uv run pytest
 uv run python scripts/01_download_data.py   # fetch or checksum-verify the four files
 uv run python scripts/02_eda.py             # expect test: 803 instances / 747 sentences
 uv run python scripts/03_run_vader.py       # condition 1, the lexicon floor
-uv run --no-project --python 3.11 --with NewsSentiment python scripts/04_reproduce_grutsc.py
+uv run --no-project --python 3.11 --with NewsSentiment --with "numpy<2" python scripts/04_reproduce_grutsc.py
 uv run python scripts/99_compile_results.py
 ```
 
