@@ -10,12 +10,14 @@ F1m means macro F1 (stated in the paper); weighted is written too, as a diagnost
 The model loads once and predicts both sets in one invocation.
 
 Self-contained on purpose: NewsSentiment pins transformers<=4.24, torch<2.1,
-python<3.12, which conflict with the main environment. Run it in a throwaway env:
+python<3.12, which conflict with the main environment. Run it in a throwaway env
+(the numpy pin matters: newer numpy breaks that torch's numpy bridge):
 
-    uv run --no-project --python 3.11 --with NewsSentiment python scripts/04_reproduce_grutsc.py
+    uv run --no-project --python 3.11 --with NewsSentiment --with "numpy<2" python scripts/04_reproduce_grutsc.py
 
-First run downloads the ~500 MB model; each set takes minutes on CPU. Only
-stdlib + NewsSentiment's own dependencies are used; no bt_eval import.
+First run downloads the ~500 MB model; expect roughly a second per instance on
+CPU, so both sets together are ~30 minutes. Only stdlib + NewsSentiment's own
+dependencies are used; no bt_eval import.
 """
 
 from __future__ import annotations
@@ -74,14 +76,23 @@ def load_examples(path: Path) -> list[dict]:
 
 
 def infer_one(tsc: object, left: str, target: str, right: str) -> str:
-    """NewsSentiment's public API and return shape have varied across versions;
-    try the documented single-call form first, then the batch form."""
+    """NewsSentiment 1.2.28 returns all three classes as a tuple of dicts.
+
+    The most probable class is picked by class_prob explicitly; trusting the
+    tuple's order would label everything negative if it were ordered by class
+    id instead of probability. Older/newer versions returning a single dict or
+    a list still work.
+    """
     try:
         result = tsc.infer_from_text(left, target, right)  # type: ignore[attr-defined]
     except (AttributeError, TypeError):
         result = tsc.infer(targets=[(left, target, right)])[0]  # type: ignore[attr-defined]
-    if isinstance(result, list):
-        result = result[0]
+    if isinstance(result, (list, tuple)):
+        dicts = [r for r in result if isinstance(r, dict)]
+        if dicts and all("class_prob" in r for r in dicts):
+            result = max(dicts, key=lambda r: r["class_prob"])
+        elif dicts:
+            result = dicts[0]
     if isinstance(result, dict):
         return str(result["class_label"])
     raise TypeError(f"Unexpected NewsSentiment result shape: {type(result)}: {result!r}")
