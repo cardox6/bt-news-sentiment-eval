@@ -1,0 +1,4 @@
+run,condition,family,split,n,f1_macro,f1_pos_neg,kappa,accuracy,f1_weighted,git_commit
+grutsc_test_20260729T121001Z,grutsc_test,published_reference,test,803,0.8304,0.8208,0.7524,0.8394,0.8391,0b060a68
+grutsc_devtest_20260729T115906Z,grutsc_devtest,published_reference,devtest,1146,0.8287,0.8184,0.7528,0.8403,0.8396,0b060a68
+vader_sentence_20260729T113046Z,vader_sentence,lexicon,test,803,0.5133,0.5141,0.2772,0.5156,0.5176,cf8066f4

@@ -1,0 +1,47 @@
+{
+  "data_root": "data\\raw\\NewsMTSC",
+  "rw/train": {
+    "instances": 8739,
+    "unique_sentences": 7739,
+    "multi_target_sentences": 984,
+    "label_distribution": {
+      "neutral": 3028,
+      "negative": 3316,
+      "positive": 2395
+    },
+    "avg_sentence_chars": 152.4
+  },
+  "rw/dev": {
+    "instances": 343,
+    "unique_sentences": 320,
+    "multi_target_sentences": 21,
+    "label_distribution": {
+      "neutral": 136,
+      "positive": 73,
+      "negative": 134
+    },
+    "avg_sentence_chars": 156.1
+  },
+  "rw/test": {
+    "instances": 803,
+    "unique_sentences": 747,
+    "multi_target_sentences": 52,
+    "label_distribution": {
+      "neutral": 319,
+      "positive": 189,
+      "negative": 295
+    },
+    "avg_sentence_chars": 151.1
+  },
+  "rw/devtest": {
+    "instances": 1146,
+    "unique_sentences": 1067,
+    "multi_target_sentences": 73,
+    "label_distribution": {
+      "negative": 429,
+      "positive": 262,
+      "neutral": 455
+    },
+    "avg_sentence_chars": 152.6
+  }
+}

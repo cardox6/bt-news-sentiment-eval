@@ -1,0 +1,15 @@
+{
+  "created_utc": "2026-07-29T11:30:46.384772+00:00",
+  "git_commit": "cf8066f46a2ebc98c898761286bc8223d2b00978",
+  "python": "3.11.15",
+  "condition": "vader_sentence",
+  "family": "lexicon",
+  "model": "VADER (Hutto & Gilbert 2014), sentence-level, unmodified",
+  "subset": "rw",
+  "split": "test",
+  "thresholds": {
+    "pos": 0.05,
+    "neg": -0.05
+  },
+  "seed": 42
+}

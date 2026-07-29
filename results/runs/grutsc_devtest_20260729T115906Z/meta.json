@@ -1,0 +1,10 @@
+{
+  "condition": "grutsc_devtest",
+  "family": "published_reference",
+  "model": "NewsSentiment TargetSentimentClassifier (GRU-TSC)",
+  "subset": "rw",
+  "split": "devtest",
+  "created_utc": "2026-07-29T11:59:06.217043+00:00",
+  "git_commit": "0b060a68bca210441190b812491141e35e7b17ff",
+  "python": "3.11.15"
+}
