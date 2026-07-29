@@ -1,0 +1,3 @@
+{"sentence": "Senator Weber's amendment rescued the housing bill that Minister Falk had left stranded.", "mention": "Senator Weber", "from": 0, "to": 13, "polarity": 1, "id": "fx1"}
+{"sentence": "Senator Weber's amendment rescued the housing bill that Minister Falk had left stranded.", "mention": "Minister Falk", "from": 57, "to": 70, "polarity": -1, "id": "fx2"}
+{"sentence": "The committee met on Tuesday to discuss the draft.", "mention": "The committee", "from": 0, "to": 13, "polarity": 0, "id": "fx3"}

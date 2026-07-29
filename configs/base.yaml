@@ -1,0 +1,32 @@
+# Single source of run configuration. Scripts read this; CLI flags may override.
+seed: 42
+
+data:
+  root: data/raw/NewsMTSC     # created by scripts/01_download_data.py; override via BT_DATA_ROOT
+  subset: rw                  # thesis scope: the subset with the natural sentiment distribution
+  eval_split: test            # 803 instances / 747 sentences (verify via scripts/02_eda.py)
+  dev_split: dev              # 343 instances; prompt development + fine-tuning validation
+  full_split: devtest         # 1,146 instances; the set the published 83.1 refers to
+
+vader:
+  # VADER's published cuts (Hutto & Gilbert 2014): compound >= .05 pos, <= -.05 neg.
+  pos_threshold: 0.05
+  neg_threshold: -0.05
+
+llm:
+  temperature: 0.0
+  few_shot_k: 5
+  prompt_template: prompts/template_v1.md   # the version used is recorded per-run in meta.json
+  fewshot_file: prompts/fewshot_k5.jsonl
+  max_output_tokens: 32
+  # Exact checkpoint IDs are pinned at Phase 2 start (deprecation/pricing may force
+  # substitution; the Exposé provides for this) and recorded per-run in meta.json.
+  openai_model: "TBD-at-phase-2"
+  anthropic_model: "TBD-at-phase-2"
+
+reference:
+  # Published anchors the Results chapter compares against.
+  grutsc_f1m_devtest: 83.1          # macro F1, full devtest (n = 1146)
+  expert_kappa_all: 0.72            # inter-coder band, all coders
+  expert_kappa_consolidated: 0.93
+  split_commit: 6b838e00f54423c253806327a0ae24dbffa24c9e   # fhamborg/NewsMTSC

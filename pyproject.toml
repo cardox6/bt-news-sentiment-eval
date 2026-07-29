@@ -1,0 +1,41 @@
+[project]
+name = "bt-eval"
+version = "0.1.0"
+description = "Bachelor thesis evaluation pipeline: classical, fine-tuned transformer, and LLM sentiment annotation compared against the NewsMTSC gold standard on political news."
+requires-python = ">=3.11,<3.12"
+# 3.11 keeps one interpreter for both the main env and the isolated NewsSentiment runs.
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.26",
+    "pyyaml>=6.0",
+    "scikit-learn>=1.4",
+    "vaderSentiment>=3.3.2",
+    "openai>=1.30",
+    "anthropic>=0.25",
+    "python-dotenv>=1.0",
+    "tqdm>=4.66",
+    "matplotlib>=3.8",
+]
+# Torch-free on purpose: fine-tuned conditions train and predict in the Colab
+# notebook (Bucher & Martini toolkit) and export predictions.csv back here.
+# NewsSentiment (GRU-TSC) runs isolated: see scripts/04_reproduce_grutsc.py.
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.4", "mypy>=1.10", "ipykernel>=6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bt_eval"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "scripts", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.11"
