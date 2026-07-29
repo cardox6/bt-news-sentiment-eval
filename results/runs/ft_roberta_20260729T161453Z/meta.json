@@ -1,0 +1,53 @@
+{
+  "condition": "ft_roberta",
+  "family": "finetuned",
+  "model": "roberta-base",
+  "subset": "rw",
+  "split": "test",
+  "seed": 42,
+  "hyperparameters": {
+    "learning_rate": 1e-05,
+    "num_train_epochs": 10,
+    "per_device_train_batch_size": 4,
+    "gradient_accumulation_steps": 8,
+    "classifier_dropout": 0.1,
+    "lr_scheduler_type": "linear",
+    "warmup_ratio": 0.06,
+    "imbalance_strategy": "loss_weight",
+    "max_seq_length": 128,
+    "selection": "best epoch by dev macro F1",
+    "source": "Bucher & Martini pipeline defaults (github.com/mnbucher/text-cls-llms), via HF Trainer"
+  },
+  "encoding": "sentence pair (sentence, target mention)",
+  "class_weights": [
+    0.8785,
+    0.962,
+    1.2163
+  ],
+  "train_truncated_over_max_len": 21,
+  "data": {
+    "commit": "6b838e00f54423c253806327a0ae24dbffa24c9e",
+    "sha256": {
+      "train": "e78c7964aad1d5b7dbc66cb3a05d5885dbf2e29a2a3171f0d75b497bf18f3621",
+      "dev": "78b5dde35a97b452035c07c142fac5ecf44dd998217921cff62a1519ed01e952",
+      "test": "9bb6bf992bda28dda7eb0508a55964dbdd1b4a4a0dcc66f5c5417943a854eb2b"
+    },
+    "sizes": {
+      "train": 8739,
+      "dev": 343,
+      "test": 803
+    }
+  },
+  "dev_metrics": {
+    "eval_loss": 0.4759,
+    "eval_f1_macro": 0.8749,
+    "eval_f1_pos_neg": 0.8704,
+    "eval_kappa": 0.8236,
+    "eval_accuracy": 0.8863
+  },
+  "gpu": "Tesla T4",
+  "gpu_seconds_train": 1192.8,
+  "created_utc": "2026-07-29T16:14:53.952328+00:00",
+  "git_commit": null,
+  "provenance_note": "exported from Colab; traceability comes from the repo commit that adds this run folder"
+}

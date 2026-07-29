@@ -1,0 +1,8 @@
+{
+  "n": 803,
+  "f1_macro": 0.8365,
+  "f1_pos_neg": 0.8361,
+  "kappa": 0.7583,
+  "accuracy": 0.8418,
+  "note": "preview; canonical numbers come from scripts/99_compile_results.py"
+}
