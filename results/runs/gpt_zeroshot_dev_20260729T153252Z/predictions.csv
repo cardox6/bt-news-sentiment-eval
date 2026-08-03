@@ -1,6 +1,0 @@
-sentence_id,mention,y_true,y_pred
-allsides_3447_1422_11_Ted Cruz_88_92,Cruz,neutral,neutral
-polusa_v1_59488606_-1_30_Dr. Sidney J. Blair_1_3,He,positive,positive
-polusa_v1_4678416_-1_30_John Miller_149_155,Miller,neutral,neutral
-allsides_775_313_30_Reince Priebus_31_38,Priebus,negative,negative
-allsides_775_313_30_President Donald Trump_5_10,Trump,negative,negative
