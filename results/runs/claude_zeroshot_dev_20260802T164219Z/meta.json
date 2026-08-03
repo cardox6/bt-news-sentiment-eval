@@ -1,0 +1,31 @@
+{
+  "created_utc": "2026-08-02T16:42:19.541091+00:00",
+  "git_commit": "1a3463578a38aa371139c6a980d82be08eead8ad",
+  "python": "3.11.15",
+  "condition": "claude_zeroshot",
+  "family": "llm",
+  "n": 343,
+  "limit": null,
+  "dry_run": false,
+  "provider": "anthropic",
+  "model": "claude-sonnet-5",
+  "subset": "rw",
+  "split": "dev",
+  "shots": 0,
+  "temperature": null,
+  "reasoning_effort": null,
+  "thinking": "disabled",
+  "temperature_note": "no sampling parameters sent; provider-managed decoding (protocol amendment 2026-07-29, see bt_eval/llm.py)",
+  "max_output_tokens": 64,
+  "prompt_template": {
+    "file": "prompts\\template_v1.md",
+    "sha256": "41374641ae51a21c7bca0ccc199b974373b3885cfc4314f1662e92eee4275939"
+  },
+  "fewshot": null,
+  "seed": 42,
+  "tokens_in_total": 113783,
+  "tokens_out_total": 3950,
+  "cache_hits": 5,
+  "parse_failures": 0,
+  "latency_ms_values": "per-call in calls.csv"
+}
