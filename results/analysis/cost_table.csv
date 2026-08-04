@@ -1,0 +1,9 @@
+condition,model,n,tokens_in,tokens_out,usd_billed,usd_per_1k_billed,usd_list,latency_ms_p50,latency_ms_p95,gpu_seconds_train,note
+gpt_zeroshot,gpt-5.6-terra,803,151419.0,6424.0,0.2375,0.2957,0.2375,937.0,1574.8999999999992,,
+gpt_fewshot5,gpt-5.6-terra,803,358593.0,6558.0,0.4974,0.6195,0.4974,968.0,1670.3999999999996,,
+claude_zeroshot,claude-sonnet-5,803,265049.0,9268.0,0.6228,0.7756,0.9342,2297.0,3433.7999999999993,,
+claude_fewshot5,claude-sonnet-5,803,651292.0,9262.0,1.3952,1.7375,2.0928,2296.0,3371.7999999999993,,
+ft_distilbert,distilbert-base-uncased,803,,,0.0,0.0,,,,591.7,"Colab free tier; marginal cost zero, GPU-seconds reported for H2"
+ft_roberta,roberta-base,803,,,0.0,0.0,,,,1192.8,"Colab free tier; marginal cost zero, GPU-seconds reported for H2"
+vader_sentence,,803,,,0.0,0.0,,,,,"local CPU, negligible"
+grutsc_test,,803,,,0.0,0.0,,,,,"local CPU, negligible"

@@ -1,0 +1,20 @@
+{
+  "registered": "2026-08-04, comparisons fixed before intervals were computed",
+  "B": 10000,
+  "seed": 42,
+  "method": "sentence-cluster bootstrap, percentile 95% CIs",
+  "robustness": "instance-level resampling, same B and seed",
+  "multiplicity": "six pre-registered differences, no correction, count stated",
+  "runs": {
+    "claude_fewshot5": "claude_fewshot5_20260803T145845Z",
+    "claude_zeroshot": "claude_zeroshot_20260803T142800Z",
+    "ft_distilbert": "ft_distilbert_20260729T155451Z",
+    "ft_roberta": "ft_roberta_20260729T161453Z",
+    "gpt_fewshot5": "gpt_fewshot5_20260803T135359Z",
+    "gpt_zeroshot": "gpt_zeroshot_20260803T133813Z",
+    "grutsc_test": "grutsc_test_20260729T121001Z",
+    "vader_sentence": "vader_sentence_20260729T113046Z"
+  },
+  "created_utc": "2026-08-04T09:19:21.405531+00:00",
+  "git_commit": "73d7e688cc2c38c920da10fccb5fa3b143aa4ebe"
+}

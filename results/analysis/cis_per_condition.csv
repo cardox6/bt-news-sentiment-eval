@@ -1,0 +1,9 @@
+condition,run,macro_f1,macro_f1_ci_low,macro_f1_ci_high,kappa,kappa_ci_low,kappa_ci_high
+vader_sentence,vader_sentence_20260729T113046Z,0.5133,0.4766,0.5493,0.2772,0.2238,0.3301
+ft_distilbert,ft_distilbert_20260729T155451Z,0.7772,0.746,0.8068,0.6686,0.6234,0.7122
+ft_roberta,ft_roberta_20260729T161453Z,0.8365,0.8092,0.8623,0.7583,0.7188,0.7965
+grutsc_test,grutsc_test_20260729T121001Z,0.8304,0.8021,0.8576,0.7524,0.7119,0.7917
+gpt_zeroshot,gpt_zeroshot_20260803T133813Z,0.8125,0.7844,0.8395,0.7082,0.6658,0.7501
+gpt_fewshot5,gpt_fewshot5_20260803T135359Z,0.8213,0.7938,0.8481,0.7263,0.6839,0.7677
+claude_zeroshot,claude_zeroshot_20260803T142800Z,0.7903,0.7592,0.8196,0.687,0.6426,0.7297
+claude_fewshot5,claude_fewshot5_20260803T145845Z,0.7906,0.76,0.8197,0.6851,0.6415,0.7283

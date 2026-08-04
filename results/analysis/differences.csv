@@ -1,0 +1,13 @@
+comparison,question,metric,point,ci_low,ci_high,excludes_zero
+ft_roberta - grutsc_test,RQ4,macro_f1,0.0061,-0.0194,0.0314,False
+ft_roberta - grutsc_test,RQ4,kappa,0.0059,-0.0312,0.043,False
+gpt_fewshot5 - grutsc_test,RQ4,macro_f1,-0.0091,-0.0414,0.0231,False
+gpt_fewshot5 - grutsc_test,RQ4,kappa,-0.0261,-0.0756,0.0221,False
+ft_roberta - gpt_fewshot5,RQ3,macro_f1,0.0152,-0.015,0.0459,False
+ft_roberta - gpt_fewshot5,RQ3,kappa,0.032,-0.0134,0.0788,False
+gpt_fewshot5 - gpt_zeroshot,RQ2,macro_f1,0.0087,-0.0159,0.0332,False
+gpt_fewshot5 - gpt_zeroshot,RQ2,kappa,0.0181,-0.0192,0.0551,False
+claude_fewshot5 - claude_zeroshot,RQ2,macro_f1,0.0003,-0.021,0.0217,False
+claude_fewshot5 - claude_zeroshot,RQ2,kappa,-0.0019,-0.0317,0.0281,False
+gpt_zeroshot - claude_zeroshot,RQ2-family,macro_f1,0.0222,-0.0039,0.0497,False
+gpt_zeroshot - claude_zeroshot,RQ2-family,kappa,0.0212,-0.0177,0.0602,False
