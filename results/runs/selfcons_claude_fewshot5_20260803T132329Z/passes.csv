@@ -1,0 +1,52 @@
+sentence_id,mention,y_true,pass_1,pass_2,pass_3
+allsides_3447_1422_11_Ted Cruz_88_92,Cruz,neutral,negative,negative,neutral
+polusa_v1_59488606_-1_30_Dr. Sidney J. Blair_1_3,He,positive,negative,negative,negative
+polusa_v1_4678416_-1_30_John Miller_149_155,Miller,neutral,neutral,neutral,neutral
+allsides_775_313_30_Reince Priebus_31_38,Priebus,negative,negative,negative,negative
+allsides_775_313_30_President Donald Trump_5_10,Trump,negative,negative,negative,negative
+polusa_v1_39106708_-1_20_Peters_1_8,The boy,neutral,neutral,neutral,neutral
+allsides_2730_1110_62_Mann_118_124,""" Mann",neutral,neutral,neutral,neutral
+polusa_v1_4536416_-1_7_Johnson_20_27,Johnson,neutral,neutral,neutral,neutral
+polusa_v1_4293344_-1_5_the GOP’s Karen Handel_51_57,Handel,neutral,neutral,neutral,neutral
+polusa_v1_4293344_-1_5_thirty-year-old Democratic candidate Jon Ossoff_40_46,Ossoff,neutral,neutral,neutral,neutral
+polusa_v1_18552887_-1_1_Stockton_35_43,Stockton,neutral,neutral,neutral,neutral
+allsides_4757_2000_0_Obama_0_5,Obama,neutral,neutral,neutral,neutral
+polusa_v1_113906558_-1_81_MORGAN: So what- what I would say is facts matter all the way around_1_7,MORGAN,neutral,neutral,neutral,neutral
+polusa_v1_116023500_-1_26_company spokesman Tom Lange_0_2,He,neutral,neutral,neutral,neutral
+allsides_2078_846_11_Assad_67_72,Assad,negative,negative,neutral,neutral
+allsides_889_358_6_Ben Sasse (R-NE)_0_2,He,neutral,neutral,neutral,neutral
+allsides_4761_2001_10_Speaker John A. Boehner of Ohio_29_31,he,negative,neutral,neutral,neutral
+polusa_v1_4544269_-1_13_Schiff_61_67,Schiff,negative,negative,negative,negative
+polusa_v1_55036659_-1_4_Vanitzian_55_64,Vanitzian,neutral,neutral,neutral,neutral
+allsides_6186_2658_40_Obama_36_41,Obama,positive,neutral,neutral,neutral
+polusa_v1_113884850_-1_0_Hurricane Irma_0_14,Hurricane Irma,negative,negative,negative,negative
+allsides_2788_1137_5_Ben Carson_95_97,he,positive,positive,positive,positive
+polusa_v1_4397972_-1_10_Montana GOP House candidate Greg Gianforte_3_12,Gianforte,negative,negative,negative,negative
+polusa_v1_18176649_-1_15_Marine Ciarán Maxwell '_51_58,Maxwell,negative,neutral,negative,neutral
+allsides_2510_1022_45_Kasich_0_6,Kasich,positive,positive,positive,positive
+allsides_954_384_19_President Trump_77_92,President Trump,negative,negative,negative,negative
+polusa_v1_79082992_-1_22_Jayapal_0_3,She,positive,positive,positive,positive
+allsides_2551_1039_35_Trump’s campaign manager Corey Lewandowski_50_61,Lewandowski,positive,negative,negative,negative
+allsides_1916_779_13_former CIA Director Michael Hayden_0_14,Michael Hayden,neutral,neutral,neutral,neutral
+allsides_2112_859_43_Donald Trump_116_121,Trump,negative,negative,negative,negative
+allsides_1370_550_26_Jeff Sessions_90_103,Jeff Sessions,positive,positive,positive,positive
+polusa_v1_18467544_-1_10_President Ortega_224_240,President Ortega,negative,negative,negative,negative
+"polusa_v1_116002830_-1_34_Rick Klein
+President Donald Trump_0_5",Trump,positive,neutral,neutral,neutral
+polusa_v1_4168551_-1_26_Elizabeth Warren_1_7,Warren,positive,neutral,neutral,neutral
+allsides_2219_903_46_Donald Trump_27_32,Trump,negative,negative,negative,negative
+polusa_v1_52866424_-1_55_RYAN LUCAS_0_6,LUCAS,neutral,neutral,neutral,neutral
+polusa_v1_4323387_-1_4_Mimms_213_218,Mimms,neutral,neutral,neutral,neutral
+polusa_v1_4323387_-1_4_Terry McAuliffe_68_77,McAuliffe,positive,neutral,neutral,neutral
+allsides_2514_1024_4_Marco Rubio_0_9,Mr. Rubio,negative,negative,negative,negative
+allsides_553_220_22_Kaepernick_67_77,Kaepernick,negative,negative,negative,negative
+allsides_553_220_22_President Trump_12_27,President Trump,positive,positive,positive,positive
+allsides_1464_590_16_Donald Trump_120_129,Mr. Trump,neutral,neutral,neutral,neutral
+polusa_v1_3895161_-1_8_Donald Trump_45_50,Trump,negative,neutral,neutral,neutral
+polusa_v1_3895161_-1_8_Kim_105_108,Kim,negative,negative,negative,negative
+allsides_1465_590_2_Hillary_113_120,Hillary,negative,neutral,neutral,negative
+allsides_1448_584_46_Juliette Feld_0_12,Kenneth Feld,neutral,neutral,neutral,neutral
+polusa_v1_17946888_-1_3_Irish climber Seamus Lawless_1_15,Séamus Lawless,positive,neutral,neutral,neutral
+allsides_4683_1963_14_Kelly_54_59,Kelly,negative,negative,negative,negative
+polusa_v1_4721255_-1_11_President-elect Donald Trump_95_98,his,positive,neutral,positive,positive
+polusa_v1_115999710_-1_10_President Trump_6_11,Trump,neutral,neutral,neutral,neutral

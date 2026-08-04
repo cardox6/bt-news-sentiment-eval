@@ -1,0 +1,25 @@
+{
+  "condition": "selfcons_gpt_fewshot5",
+  "family": "diagnostic",
+  "n": 50,
+  "repeats": 3,
+  "provider": "openai",
+  "model": "gpt-5.6-terra",
+  "subset": "rw",
+  "split": "dev",
+  "shots": 5,
+  "temperature": null,
+  "reasoning_effort": "none",
+  "thinking": null,
+  "temperature_note": "no sampling parameters sent; provider-managed decoding (protocol amendment 2026-07-29, see bt_eval/llm.py)",
+  "max_output_tokens": 64,
+  "prompt_template": {
+    "file": "prompts\\template_v1.md",
+    "sha256": "41374641ae51a21c7bca0ccc199b974373b3885cfc4314f1662e92eee4275939"
+  },
+  "fewshot": {
+    "file": "prompts/fewshot_k5.jsonl",
+    "sha256": "f39fbc9bf36a44dc3721af7d0e9999709e3129240cda4356ca13085ef0603444"
+  },
+  "seed": 42
+}

@@ -1,0 +1,11 @@
+{
+  "n": 50,
+  "repeats": 3,
+  "exact_agreement_rate": 0.96,
+  "mean_pairwise_kappa": 0.9557,
+  "pairwise_kappas": [
+    0.967,
+    0.9336,
+    0.9665
+  ]
+}
