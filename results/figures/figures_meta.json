@@ -1,0 +1,15 @@
+{
+  "created_utc": "2026-08-04T13:39:02.119595+00:00",
+  "git_commit": "d987f4771dd2e9b20b94e648311f709410c447da",
+  "matplotlib": "3.11.1",
+  "sources": [
+    "band_reads.csv",
+    "cis_per_condition.csv",
+    "cost_table.csv",
+    "differences.csv",
+    "predictions_grid.csv",
+    "robustness_instance_level.csv",
+    "target_slice.csv"
+  ],
+  "note": "rendered from results/analysis/ only; no metric recomputed here"
+}
