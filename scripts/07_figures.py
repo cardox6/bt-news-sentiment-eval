@@ -73,7 +73,12 @@ FAMILY = {
 BAND_STYLE = {"expert_all": (":", "expert band, all examples"),
               "expert_consolidated": ("--", "expert band, consolidated")}
 
+# Start from matplotlib's built-in defaults, so a matplotlibrc on the machine
+# (user or system) cannot change the thesis figures. DejaVu Sans ships with
+# matplotlib, so every machine renders the same glyphs.
+matplotlib.rcdefaults()
 plt.rcParams.update({
+    "font.family": "DejaVu Sans",
     "figure.dpi": 110,
     "savefig.dpi": 300,
     "savefig.bbox": "tight",
@@ -93,7 +98,9 @@ plt.rcParams.update({
 
 def save(fig: Figure, stem: str) -> None:
     for suffix in ("pdf", "png"):
-        fig.savefig(OUT / f"{stem}.{suffix}")
+        # No creation date in the PDF: the same data then renders to the same bytes.
+        metadata = {"CreationDate": None} if suffix == "pdf" else None
+        fig.savefig(OUT / f"{stem}.{suffix}", metadata=metadata)
     plt.close(fig)
     print(f"  {stem}.pdf / {stem}.png")
 

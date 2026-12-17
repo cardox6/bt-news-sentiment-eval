@@ -116,8 +116,8 @@ def main() -> int:
                              "(protocol amendment 2026-07-29, see bt_eval/llm.py)")
                             if temperature is None else None,
         "max_output_tokens": int(llm_cfg.get("max_output_tokens", 64)),
-        "prompt_template": {"file": str(template_path), "sha256": sha256_file(template_path)},
-        "fewshot": ({"file": str(llm_cfg["fewshot_file"]), "sha256": sha256_file(Path(llm_cfg["fewshot_file"]))}
+        "prompt_template": {"file": template_path.as_posix(), "sha256": sha256_file(template_path)},
+        "fewshot": ({"file": Path(llm_cfg["fewshot_file"]).as_posix(), "sha256": sha256_file(Path(llm_cfg["fewshot_file"]))}
                     if args.shots > 0 else None),
         "seed": cfg["seed"],
     }

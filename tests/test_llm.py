@@ -3,6 +3,8 @@ from pathlib import Path
 
 import pytest
 
+from bt_eval import llm
+from bt_eval.data import Example
 from bt_eval.llm import (
     build_prompt,
     cache_get,
@@ -82,3 +84,28 @@ def test_exemplars_render_as_valid_json_lines() -> None:
     prompt = build_prompt(TEMPLATE, "S.", "T", exemplars)
     for e in exemplars:
         assert json.dumps({"label": e["label"]}) .replace(" ", "") in prompt.replace(" ", "")
+
+
+def test_cached_rerun_reproduces_a_retried_answer(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # The first answer does not parse and the retry does. A rerun from the cache
+    # must return the retry's label without a new call, not replay the failed answer.
+    answers = iter(["I would call it positive.", '{"label": "positive"}'])
+    prompts: list[str] = []
+
+    def fake_provider(model_id, prompt, max_tokens, temperature, reasoning_effort=None, thinking=None):
+        prompts.append(prompt)
+        return next(answers), 10, 5
+
+    monkeypatch.setitem(llm.PROVIDERS, "fake", fake_provider)
+    ex = Example("Senator Weber praised the bill.", "Senator Weber", (0, 13), 1, "s1")
+    kwargs = {"provider": "fake", "model_id": "model-x", "template": TEMPLATE,
+              "exemplars": None, "cache_dir": tmp_path, "progress_every": 1000}
+
+    preds, calls = llm.annotate([ex], **kwargs)
+    assert preds == [1]
+    assert calls[0].parse_ok == 1 and len(prompts) == 2
+
+    replay, replay_calls = llm.annotate([ex], **kwargs)
+    assert replay == [1]
+    assert replay_calls[0].cache_hit == 1 and len(prompts) == 2
+    assert (replay_calls[0].tokens_in, replay_calls[0].tokens_out) == (20, 10)

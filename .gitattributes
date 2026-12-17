@@ -1,1 +1,4 @@
 * text=auto
+# Prompt files are hashed into every LLM run's meta.json. LF everywhere keeps
+# those hashes identical on Windows, macOS and Linux checkouts.
+prompts/** text eol=lf
