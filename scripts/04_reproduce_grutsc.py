@@ -13,7 +13,10 @@ Self-contained on purpose: NewsSentiment pins transformers<=4.24, torch<2.1,
 python<3.12, which conflict with the main environment. Run it in a throwaway env
 (the numpy pin matters: newer numpy breaks that torch's numpy bridge):
 
-    uv run --no-project --python 3.11 --with NewsSentiment --with "numpy<2" python scripts/04_reproduce_grutsc.py
+    uv run --no-project --python 3.11 --with "NewsSentiment==1.2.28" --with "numpy<2" python scripts/04_reproduce_grutsc.py
+
+1.2.28 is the release the committed GRU-TSC runs used. Each run records the
+NewsSentiment, torch, transformers and numpy versions it ran with in meta.json.
 
 First run downloads the ~500 MB model; expect roughly a second per instance on
 CPU, so both sets together are ~30 minutes. Only stdlib + NewsSentiment's own
@@ -98,6 +101,19 @@ def infer_one(tsc: object, left: str, target: str, right: str) -> str:
     raise TypeError(f"Unexpected NewsSentiment result shape: {type(result)}: {result!r}")
 
 
+def package_versions() -> dict[str, str | None]:
+    """Versions of the packages that decide GRU-TSC's predictions, for meta.json."""
+    from importlib.metadata import PackageNotFoundError, version
+
+    versions: dict[str, str | None] = {}
+    for name in ("NewsSentiment", "torch", "transformers", "numpy"):
+        try:
+            versions[name] = version(name)
+        except PackageNotFoundError:
+            versions[name] = None
+    return versions
+
+
 def git_commit() -> str | None:
     try:
         out = subprocess.run(
@@ -160,6 +176,7 @@ def run_split(tsc: object, split: str, root: Path) -> dict | None:
                 "created_utc": datetime.now(timezone.utc).isoformat(),
                 "git_commit": git_commit(),
                 "python": sys.version.split()[0],
+                "packages": package_versions(),
             },
             indent=2,
         ),
