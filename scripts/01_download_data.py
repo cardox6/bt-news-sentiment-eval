@@ -1,4 +1,5 @@
-"""Fetch the NewsMTSC files this thesis uses into data/raw/NewsMTSC/rw/.
+"""Fetch the NewsMTSC files this thesis uses into data/raw/NewsMTSC/rw/
+(or $BT_DATA_ROOT/rw/ when that variable is set).
 
 Everything comes from Hamborg's own repository, pinned to the commit the
 Hugging Face mirror also pins, so the dev/test split is the author's and the
@@ -19,6 +20,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sys
 import urllib.request
 from pathlib import Path
@@ -27,7 +29,9 @@ COMMIT = "6b838e00f54423c253806327a0ae24dbffa24c9e"
 RAW_BASE = f"https://raw.githubusercontent.com/fhamborg/NewsMTSC/{COMMIT}"
 HF_DIR = "NewsSentiment/experiments/default/datasets/newsmtsc-rw-hf"
 DEVTEST_PATH = "NewsSentiment/controller_data/datasets/NewsMTSC-dataset/devtest_rw.jsonl"
-TARGET = Path("data/raw/NewsMTSC/rw")
+# Same default and override as bt_eval.data.data_root(), so the loaders read
+# exactly the folder this script fills.
+TARGET = Path(os.environ.get("BT_DATA_ROOT", "data/raw/NewsMTSC")) / "rw"
 
 # name -> (repo path, sha256, expected line count)
 FILES: dict[str, tuple[str, str, int]] = {
@@ -55,7 +59,7 @@ FILES: dict[str, tuple[str, str, int]] = {
 
 FALLBACK = f"""
 Manual fallbacks, in order of preference:
-  1. Open each URL in a browser and save into data/raw/NewsMTSC/rw/ under the
+  1. Open each URL in a browser and save into {TARGET.as_posix()}/ under the
      names train.jsonl, dev.jsonl, test.jsonl, devtest.jsonl:
        {RAW_BASE}/{HF_DIR}/train.jsonl
        {RAW_BASE}/{HF_DIR}/dev.jsonl
