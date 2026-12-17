@@ -42,6 +42,8 @@ Implementation decisions, also Methodology-relevant:
   - A response that does not parse to a valid label is retried once; if it
     still fails, the instance is labeled neutral and counted (parse_ok=0 in
     calls.csv, total in meta.json). A nonzero count is a reportable finding.
+    The cache keeps the retry's answer, so a cached rerun reproduces the label.
+    (Fixed 2026-12-17; no committed run retried, so no committed number changes.)
   - If a temperature IS configured and a model rejects it, the run still fails
     loudly: the fix is a config decision, never a silent parameter drop.
 """
@@ -275,6 +277,12 @@ def annotate(
             )
             tokens_in, tokens_out = tokens_in + t_in2, tokens_out + t_out2
             label, ok = parse_label(text)
+            if use_cache:
+                # Cache the answer the label came from. Otherwise a cached rerun
+                # replays the failed first answer and labels this instance neutral.
+                cache_put(cache_dir, model_id, sha,
+                          {"text": text, "tokens_in": tokens_in, "tokens_out": tokens_out,
+                           "latency_ms": latency_ms, "model_id": model_id, "retried": True})
         if not ok:
             label = 0
 
