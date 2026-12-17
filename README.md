@@ -77,20 +77,25 @@ all four files against the pinned commit. F1m in the paper means macro F1.
 
 ## Reproducing the numbers
 
-Every number in the thesis can be verified from the committed evidence alone —
-no API keys, no GPU, a few minutes:
+Every number and figure in the thesis can be verified from the committed
+evidence alone — no API keys, no GPU, about a minute:
 
 ```
-uv sync
-uv run pytest                                # 18 tests
-uv run python scripts/01_download_data.py    # sha256-verify the dataset files
-uv run python scripts/99_compile_results.py  # recompute all metrics from committed predictions
-uv run python scripts/06_analysis.py         # recompute CIs, band reads, slices (deterministic, seed 42)
+uv sync --locked                     # install the exact versions in uv.lock
+uv run python scripts/reproduce.py   # recompute everything, compare with the committed results
 ```
+
+`reproduce.py` runs `01_download_data.py` (sha256-verify the dataset),
+`02_eda.py`, `99_compile_results.py` (metrics from the committed predictions),
+`06_analysis.py` (CIs, band reads, slices; seed 42) and `07_figures.py`, then
+compares each output with its committed copy. It exits 0 when every file
+matches and leaves the working tree as it found it; otherwise it names the files
+that differ. `uv run pytest` runs the 19 tests. GitHub Actions runs both on
+every push to `main` and on every pull request.
 
 Regenerating the predictions themselves is the deeper tier: `03_run_vader.py`
 locally; `04_reproduce_grutsc.py` in its isolated env
-(`uv run --no-project --python 3.11 --with NewsSentiment --with "numpy<2" python scripts/04_reproduce_grutsc.py`);
+(`uv run --no-project --python 3.11 --with "NewsSentiment==1.2.28" --with "numpy<2" python scripts/04_reproduce_grutsc.py`);
 `notebooks/finetune_newsmtsc.ipynb` on a free Colab T4 for the fine-tuned
 conditions; and `05_run_llm.py` for the four LLM conditions (API keys in `.env`,
 copied from `.env.example`; roughly $3 at the recorded prices). The development
@@ -100,7 +105,7 @@ check — is documented in `scripts/05_run_llm.py` and `prompts/README.md`.
 ## Layout
 
 - `src/bt_eval/` — loaders, metrics, run-folder contract, condition implementations
-- `scripts/` — numbered in order of use; `99` compiles, `06` is the statistical analysis
+- `scripts/` — numbered in order of use; `99` compiles, `06` is the statistical analysis, `reproduce.py` reruns the evidence tier
 - `prompts/` — versioned templates (v1 frozen, v2 kept as development evidence) + pinned exemplars
 - `configs/base.yaml` — seeds, paths, thresholds, pinned model IDs, published reference points
 - `results/runs/` — committed run outputs; `results/analysis/` — committed statistical outputs
