@@ -1,5 +1,5 @@
 {
-  "data_root": "data\\raw\\NewsMTSC",
+  "data_root": "data/raw/NewsMTSC",
   "rw/train": {
     "instances": 8739,
     "unique_sentences": 7739,

@@ -14,7 +14,7 @@ from bt_eval.data import INV_LABEL_MAP, VALID_SPLITS, VALID_SUBSETS, data_root, 
 
 
 def main() -> int:
-    report: dict = {"data_root": str(data_root())}
+    report: dict = {"data_root": data_root().as_posix()}  # same text on every OS
     for subset in VALID_SUBSETS:
         for split in VALID_SPLITS:
             try:
