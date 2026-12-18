@@ -1,0 +1,20 @@
+sentence_id,y_true,vader_sentence,ft_roberta,ft_distilbert,grutsc_test,gpt_zeroshot,gpt_fewshot5,claude_zeroshot,claude_fewshot5,multi_target_sentence,error_type
+allsides_1070_427_23_National Security Advisor H.R. McMaster_99_107,positive,neutral,neutral,neutral,neutral,neutral,neutral,neutral,neutral,False,neutral_attribution
+allsides_1146_457_12_Steve Forbes_165_171,positive,neutral,neutral,neutral,neutral,neutral,neutral,neutral,neutral,False,neutral_attribution
+allsides_1616_652_4_President-elect Donald Trump_253_258,positive,negative,negative,negative,negative,neutral,negative,neutral,neutral,False,words_about_others
+allsides_1810_737_6_Powell_44_52,positive,negative,neutral,neutral,neutral,neutral,negative,neutral,neutral,False,words_about_others
+allsides_2533_1032_33_businessman Trump_198_203,positive,negative,negative,negative,negative,neutral,neutral,neutral,neutral,False,words_about_others
+allsides_3975_1651_29_Scott Brown_28_33,positive,positive,neutral,neutral,neutral,neutral,neutral,neutral,neutral,False,implied_by_event
+allsides_5213_2208_3_Trayvon Martin_31_45,positive,neutral,neutral,negative,neutral,neutral,neutral,neutral,neutral,False,implied_by_event
+allsides_5424_2310_7_former Secretary of State Hillary Rodham Clinton_0_12,positive,negative,negative,negative,negative,negative,negative,neutral,neutral,False,implied_by_event
+allsides_5545_2366_18_Mr. Reid_82_90,negative,neutral,neutral,neutral,neutral,neutral,neutral,neutral,neutral,False,implied_by_event
+polusa_v1_39052447_-1_20_President Boris Yeltsin_166_189,positive,positive,negative,negative,negative,neutral,neutral,neutral,neutral,False,words_about_others
+polusa_v1_39129022_-1_25_Breen_0_6,positive,negative,neutral,neutral,neutral,neutral,neutral,neutral,neutral,False,neutral_attribution
+polusa_v1_4325417_-1_13_Sessions_16_24,negative,positive,positive,positive,positive,neutral,neutral,neutral,neutral,False,framing
+polusa_v1_4348444_-1_11_Egyptian President Abdel Fattah al-Sisi_35_39,negative,neutral,neutral,neutral,neutral,neutral,neutral,neutral,neutral,True,implied_by_event
+polusa_v1_4402563_-1_25_Battle_60_66,negative,negative,neutral,neutral,neutral,neutral,neutral,neutral,neutral,True,implied_by_event
+polusa_v1_4402563_-1_25_Cook County Circuit Court Judge John Fitzgerald Lyke_71_78,negative,negative,neutral,neutral,neutral,neutral,neutral,neutral,neutral,True,implied_by_event
+polusa_v1_52951964_-1_1_John Paul Stevens_143_160,positive,positive,neutral,neutral,neutral,neutral,neutral,neutral,neutral,False,neutral_attribution
+polusa_v1_55180383_-1_7_David Bernhardt_150_159,negative,negative,neutral,positive,neutral,neutral,neutral,neutral,neutral,False,framing
+polusa_v1_59622215_-1_40_Steans_0_7,positive,positive,neutral,neutral,neutral,neutral,neutral,neutral,neutral,False,neutral_attribution
+polusa_v1_79069351_-1_10_Capuano_60_68,positive,neutral,neutral,neutral,neutral,neutral,neutral,neutral,neutral,False,extraction

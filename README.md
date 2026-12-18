@@ -70,9 +70,11 @@ uv run pytest                                # 18 tests
 uv run python scripts/01_download_data.py    # fetch NewsMTSC, verify sha256 against the pinned commit
 uv run python scripts/99_compile_results.py  # recompute all metrics from the committed predictions
 uv run python scripts/06_analysis.py         # recompute CIs, differences, band reads, slices (seed 42)
+uv run python scripts/08_error_analysis.py   # recount the error analysis from the hand coding
 ```
 
-The last two scripts rewrite `results/summary.*` and `results/analysis/`. Run
+The last three scripts rewrite `results/summary.*`, `results/analysis/` and
+`results/error_analysis/`. Run
 `git diff` afterwards: every CSV matches the committed version, and only the
 timestamp and commit hash in `results/analysis/analysis_meta.json` change.
 
@@ -141,13 +143,14 @@ and reports it on a 0–100 scale (83.1).
 
 - `src/bt_eval/`: loaders, metrics, run-folder contract, condition implementations
 - `scripts/`: numbered in order of use; `06` runs the statistical analysis, `07`
-  draws the figures, `99` compiles the metrics
+  draws the figures, `08` recounts the error analysis, `99` compiles the metrics
 - `prompts/`: versioned templates (v1 frozen, v2 kept as development evidence) and
   pinned exemplars
 - `configs/base.yaml`: seeds, paths, thresholds, pinned model IDs, published
   reference points
 - `results/runs/`: committed run outputs; `results/analysis/`: committed
-  statistical outputs; `results/figures/`: thesis figures
+  statistical outputs; `results/figures/`: thesis figures;
+  `results/error_analysis/`: the hand-coded error types and the counts derived from them
 - `notebooks/`: the Colab fine-tuning notebook; `data/`: dataset files (gitignored)
 - `tests/`: schema, metric, and prompt-protocol tests
 

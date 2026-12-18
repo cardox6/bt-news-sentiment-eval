@@ -10,6 +10,7 @@ Runs, in order:
     99_compile_results.py  recompute every run's metrics -> results/summary.{csv,md}
     06_analysis.py         recompute CIs, differences    -> results/analysis/
     07_figures.py          re-render the three figures   -> results/figures/
+    08_error_analysis.py   recount the error analysis    -> results/error_analysis/
 
 Each regenerated file is then compared with the copy that was on disk before
 the run (in a clean checkout, the committed copy):
@@ -43,6 +44,7 @@ STEPS = [
     "scripts/99_compile_results.py",
     "scripts/06_analysis.py",
     "scripts/07_figures.py",
+    "scripts/08_error_analysis.py",
 ]
 CHECKED_GLOBS = [
     "results/eda.json",
@@ -50,6 +52,7 @@ CHECKED_GLOBS = [
     "results/summary.md",
     "results/analysis/*.csv",
     "results/analysis/*.json",
+    "results/error_analysis/*.csv",
     "results/figures/*.png",
     "results/figures/*.json",
 ]

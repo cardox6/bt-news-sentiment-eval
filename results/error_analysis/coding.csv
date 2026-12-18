@@ -1,0 +1,20 @@
+sentence_id,error_type,note
+allsides_1070_427_23_National Security Advisor H.R. McMaster_99_107,neutral_attribution,McMaster only reports a schedule; nothing in the sentence evaluates him.
+allsides_1146_457_12_Steve Forbes_165_171,neutral_attribution,Forbes explains how investment works; the sentence carries no judgment of him.
+allsides_1616_652_4_President-elect Donald Trump_253_258,words_about_others,"The negative words (angriest voices, infuriating) describe others and the U.N.; for Trump the text says he tapped into Haley's rising star power. The text is two sentences run together."
+allsides_1810_737_6_Powell_44_52,words_about_others,"Racist describes the birther movement, which Powell condemns. The target span starts with a quotation mark."
+allsides_2533_1032_33_businessman Trump_198_203,words_about_others,Angry and disgruntled describe the voters; for Trump the sentence says their anger fuels his campaign.
+allsides_3975_1651_29_Scott Brown_28_33,implied_by_event,Someone apologizes to Brown and concedes he was right; there are no evaluative words about him.
+allsides_5213_2208_3_Trayvon Martin_31_45,implied_by_event,"Obama identifies with Martin, which implies sympathy; there are no evaluative words."
+allsides_5424_2310_7_former Secretary of State Hillary Rodham Clinton_0_12,implied_by_event,"Taking responsibility reads as positive, but the sentence also contains security failures, which most systems read as negative."
+allsides_5545_2366_18_Mr. Reid_82_90,implied_by_event,Another senator tells Reid he may oppose his motion; the judgment comes from the event.
+polusa_v1_39052447_-1_20_President Boris Yeltsin_166_189,words_about_others,Unabashed partisan criticizes the US policy; Yeltsin is the one receiving support.
+polusa_v1_39129022_-1_25_Breen_0_6,neutral_attribution,Breen describes a research need; nothing in the sentence evaluates her.
+polusa_v1_4325417_-1_13_Sessions_16_24,framing,The judgment comes from how the author frames their vision of the country; galvanizing pulled the fine-tuned models to positive.
+polusa_v1_4348444_-1_11_Egyptian President Abdel Fattah al-Sisi_35_39,implied_by_event,"Obama never invited Sisi, a snub reported without evaluative words."
+polusa_v1_4402563_-1_25_Battle_60_66,implied_by_event,Being with the third man during a shooting implies involvement; there are no evaluative words.
+polusa_v1_4402563_-1_25_Cook County Circuit Court Judge John Fitzgerald Lyke_71_78,implied_by_event,"Same sentence as the Battle row. The instance ID names a different person (Judge Lyke), which may point to a coreference error."
+polusa_v1_52951964_-1_1_John Paul Stevens_143_160,neutral_attribution,The sentence reports his death and an interview about it; it carries no judgment of him.
+polusa_v1_55180383_-1_7_David Bernhardt_150_159,framing,The lobbying ties suggest a conflict of interest by association; there is no explicit evaluation.
+polusa_v1_59622215_-1_40_Steans_0_7,neutral_attribution,Steans makes a conciliatory statement; reading it as positive needs an inference the sentence does not force.
+polusa_v1_79069351_-1_10_Capuano_60_68,extraction,"The text starts with page residue (Story Continued Below), and the instance ID names Capuano while the marked mention is Pressley."
