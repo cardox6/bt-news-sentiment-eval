@@ -1,0 +1,32 @@
+{
+  "condition": "ft_roberta",
+  "model": "roberta-base",
+  "weights": "pre-trained encoder with an untrained 3-class head; timing only",
+  "status": "exploratory: added after the analysis fixed on 2026-08-04",
+  "split": "test",
+  "labels_read": false,
+  "predictions_kept": false,
+  "device": "cuda",
+  "device_name": "Tesla T4",
+  "torch_threads": 1,
+  "batch_size_latency": 1,
+  "n_warmup": 20,
+  "n_passes": 3,
+  "max_seq_length": 128,
+  "throughput_batch_size": 64,
+  "throughput_total_seconds": 4.093,
+  "clock": "time.perf_counter; torch.cuda.synchronize before each reading on GPU",
+  "timed_span": "tokenize + forward pass + argmax back on the CPU",
+  "data": {
+    "commit": "6b838e00f54423c253806327a0ae24dbffa24c9e",
+    "sha256_test": "9bb6bf992bda28dda7eb0508a55964dbdd1b4a4a0dcc66f5c5417943a854eb2b",
+    "n": 803
+  },
+  "versions": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1"
+  },
+  "seed": 42,
+  "created_utc": "2026-12-18T09:55:51.274848+00:00"
+}
