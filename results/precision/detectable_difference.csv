@@ -1,0 +1,13 @@
+comparison,question,metric,point,se,detectable
+ft_roberta - grutsc_test,RQ4,macro_f1,0.0061,0.0129,0.0363
+ft_roberta - grutsc_test,RQ4,kappa,0.0059,0.0191,0.0534
+gpt_fewshot5 - grutsc_test,RQ4,macro_f1,-0.0091,0.0165,0.0462
+gpt_fewshot5 - grutsc_test,RQ4,kappa,-0.0261,0.0251,0.0703
+ft_roberta - gpt_fewshot5,RQ3,macro_f1,0.0152,0.0154,0.0431
+ft_roberta - gpt_fewshot5,RQ3,kappa,0.032,0.0235,0.0658
+gpt_fewshot5 - gpt_zeroshot,RQ2,macro_f1,0.0087,0.0125,0.0351
+gpt_fewshot5 - gpt_zeroshot,RQ2,kappa,0.0181,0.0189,0.053
+claude_fewshot5 - claude_zeroshot,RQ2,macro_f1,0.0003,0.0109,0.0306
+claude_fewshot5 - claude_zeroshot,RQ2,kappa,-0.0019,0.0153,0.043
+gpt_zeroshot - claude_zeroshot,RQ2-family,macro_f1,0.0222,0.0136,0.0382
+gpt_zeroshot - claude_zeroshot,RQ2-family,kappa,0.0212,0.0198,0.0554

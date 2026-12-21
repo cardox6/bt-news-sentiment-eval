@@ -25,7 +25,7 @@ because no pre-registered difference excludes zero.
 
 | Condition | Family | Macro F1 (95% CI) | κ (95% CI) |
 |---|---|---|---|
-| RoBERTa-base, fine-tuned | fine-tuned | 0.837 (0.809–0.862) | 0.758 (0.719–0.797) |
+| RoBERTa-base, fine-tuned | fine-tuned | 0.836 (0.809–0.862) | 0.758 (0.719–0.796) |
 | GRU-TSC *(published reference)* | reference | 0.830 (0.802–0.858) | 0.752 (0.712–0.792) |
 | GPT-5.6 Terra, 5-shot | LLM | 0.821 (0.794–0.848) | 0.726 (0.684–0.768) |
 | GPT-5.6 Terra, 0-shot | LLM | 0.813 (0.784–0.840) | 0.708 (0.666–0.750) |
@@ -40,7 +40,8 @@ because no pre-registered difference excludes zero.
   comparisons before computing any interval: fine-tuned vs. published model, LLM
   vs. published model, fine-tuned vs. LLM, 5-shot vs. 0-shot for each LLM, and
   GPT vs. Claude at 0-shot. All twelve intervals (six comparisons, two metrics)
-  contain zero.
+  contain zero, and none reaches beyond ±0.05 in macro F1. With 803 instances the
+  comparisons could detect differences of 0.03 to 0.05 in macro F1 with 80% power.
 - **LLMs match expert agreement across all examples, not on consolidated ones.**
   Every LLM condition's κ interval contains the published all-examples band (0.72)
   and lies below the consolidated band (0.93).
@@ -49,12 +50,16 @@ because no pre-registered difference excludes zero.
 - **LLM labels cost cents.** Labelling 1,000 instances cost $0.30 (GPT-5.6 Terra,
   0-shot) to $1.74 (Claude Sonnet 5, 5-shot). The fine-tuned models trained in
   about 10 minutes (DistilBERT) and 20 minutes (RoBERTa-base) on a free Colab GPU.
+  On that GPU they label one instance in 5 to 9 ms, against about 1 s (GPT) and
+  2.3 s (Claude) per API call.
 - **The pipeline reproduces the published model.** GRU-TSC reaches macro F1 =
   0.829 on the full 1,146-instance devtest set; the paper reports 0.831.
 
 Full tables: `results/summary.md` lists every run on dev and test;
 `results/analysis/` holds the intervals, differences, band reads, cost table, and
-target slices.
+target slices; `results/error_analysis/`, `results/latency/` and
+`results/precision/` hold the error analysis, the timing summary and the
+detectable differences.
 
 ## Reproduce
 
@@ -71,12 +76,15 @@ uv run python scripts/01_download_data.py    # fetch NewsMTSC, verify sha256 aga
 uv run python scripts/99_compile_results.py  # recompute all metrics from the committed predictions
 uv run python scripts/06_analysis.py         # recompute CIs, differences, band reads, slices (seed 42)
 uv run python scripts/08_error_analysis.py   # recount the error analysis from the hand coding
+uv run python scripts/09_latency.py          # summarise the inference timings of the fine-tuned models
+uv run python scripts/10_detectable_difference.py  # smallest difference each comparison could detect
 ```
 
-The last three scripts rewrite `results/summary.*`, `results/analysis/` and
-`results/error_analysis/`. Run
+Every script after the download rewrites its outputs under `results/`. Run
 `git diff` afterwards: every CSV matches the committed version, and only the
 timestamp and commit hash in `results/analysis/analysis_meta.json` change.
+`scripts/reproduce.py` runs these steps in one command and compares every output
+with the committed copy; CI runs it on every push.
 
 ### Regenerate the predictions
 
@@ -143,15 +151,19 @@ and reports it on a 0–100 scale (83.1).
 
 - `src/bt_eval/`: loaders, metrics, run-folder contract, condition implementations
 - `scripts/`: numbered in order of use; `06` runs the statistical analysis, `07`
-  draws the figures, `08` recounts the error analysis, `99` compiles the metrics
+  draws the figures, `08` recounts the error analysis, `09` summarises the latency
+  runs, `10` computes the detectable differences, `99` compiles the metrics
 - `prompts/`: versioned templates (v1 frozen, v2 kept as development evidence) and
   pinned exemplars
 - `configs/base.yaml`: seeds, paths, thresholds, pinned model IDs, published
   reference points
 - `results/runs/`: committed run outputs; `results/analysis/`: committed
   statistical outputs; `results/figures/`: thesis figures;
-  `results/error_analysis/`: the hand-coded error types and the counts derived from them
-- `notebooks/`: the Colab fine-tuning notebook; `data/`: dataset files (gitignored)
+  `results/error_analysis/`: the hand-coded error types and the counts derived from them;
+  `results/latency/`: per-instance inference timings of the fine-tuned models;
+  `results/precision/`: the smallest difference each comparison could detect
+- `notebooks/`: the Colab notebooks for fine-tuning and for timing inference;
+  `data/`: dataset files (gitignored)
 - `tests/`: schema, metric, and prompt-protocol tests
 
 ## License and citation

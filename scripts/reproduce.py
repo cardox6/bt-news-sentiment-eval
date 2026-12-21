@@ -11,6 +11,9 @@ Runs, in order:
     06_analysis.py         recompute CIs, differences    -> results/analysis/
     07_figures.py          re-render the three figures   -> results/figures/
     08_error_analysis.py   recount the error analysis    -> results/error_analysis/
+    09_latency.py          summarise the latency runs    -> results/latency/
+    10_detectable_difference.py  rerun the bootstrap for the detectable differences
+                                                         -> results/precision/
 
 Each regenerated file is then compared with the copy that was on disk before
 the run (in a clean checkout, the committed copy):
@@ -45,6 +48,8 @@ STEPS = [
     "scripts/06_analysis.py",
     "scripts/07_figures.py",
     "scripts/08_error_analysis.py",
+    "scripts/09_latency.py",
+    "scripts/10_detectable_difference.py",
 ]
 CHECKED_GLOBS = [
     "results/eda.json",
@@ -53,6 +58,8 @@ CHECKED_GLOBS = [
     "results/analysis/*.csv",
     "results/analysis/*.json",
     "results/error_analysis/*.csv",
+    "results/latency/*.csv",
+    "results/precision/*.csv",
     "results/figures/*.png",
     "results/figures/*.json",
 ]

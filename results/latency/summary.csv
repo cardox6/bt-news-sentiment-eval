@@ -1,0 +1,5 @@
+condition,model,device,device_name,torch_threads,n_timings,latency_ms_p50,latency_ms_p95,batched_ms_per_instance,run
+ft_distilbert,distilbert-base-uncased,cpu,Intel(R) Xeon(R) CPU @ 2.00GHz,1,2409,76.714,126.087,100.491,latency_ft_distilbert_cpu_20261218T093948Z
+ft_distilbert,distilbert-base-uncased,cuda,Tesla T4,1,2409,4.952,7.678,2.484,latency_ft_distilbert_cuda_20261218T093948Z
+ft_roberta,roberta-base,cpu,Intel(R) Xeon(R) CPU @ 2.00GHz,1,2409,164.367,279.541,203.344,latency_ft_roberta_cpu_20261218T093948Z
+ft_roberta,roberta-base,cuda,Tesla T4,1,2409,9.226,14.77,5.097,latency_ft_roberta_cuda_20261218T093948Z
