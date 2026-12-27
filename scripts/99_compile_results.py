@@ -52,7 +52,7 @@ def main() -> int:
     table.to_csv("results/summary.csv", index=False)
     Path("results/summary.md").write_text(table.to_markdown(index=False), encoding="utf-8")
     print(table.to_string(index=False))
-    print("\nReference points: GRU-TSC F1m = 83.1 (macro, full devtest n=1146); expert band "
+    print("\nReference points: GRU-TSC F1m = 83.1 (macro, full devtest n=1146); expert values "
           "kappa_C = 0.72 (all) / 0.93 (consolidated). Written to results/summary.{csv,md}")
     return 0
 

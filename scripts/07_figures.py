@@ -6,7 +6,7 @@ illustrates. Rerun 06_analysis.py and the figures follow.
 
 Three figures, one per claim:
     fig1_validity      per-condition macro F1 and kappa with 95% CIs, the
-                       published expert bands drawn on the kappa panel (H1)
+                       published expert values drawn on the kappa panel (H1)
     fig2_differences   the six pre-registered paired differences against zero
     fig3_cost          cost per 1,000 instances against kappa (H2)
 
@@ -70,8 +70,8 @@ FAMILY = {
     "reference":  ("#D55E00", "D"),
     "LLM":        ("#009E73", "^"),
 }
-BAND_STYLE = {"expert_all": (":", "expert band, all examples"),
-              "expert_consolidated": ("--", "expert band, consolidated")}
+BAND_STYLE = {"expert_all": (":", "expert value, all examples"),
+              "expert_consolidated": ("--", "expert value, consolidated")}
 
 # Start from matplotlib's built-in defaults, so a matplotlibrc on the machine
 # (user or system) cannot change the thesis figures. DejaVu Sans ships with
@@ -138,7 +138,7 @@ def forest(ax, frame: pd.DataFrame, order: list[str], value: str, lo: str, hi: s
 # ---------------------------------------------------------------- figure 1
 
 def fig_validity(cis: pd.DataFrame, bands: dict[str, float]) -> None:
-    """H1: where each condition lands, and where the expert bands cut through."""
+    """H1: where each condition lands, and where the expert values cut through."""
     order = cis.sort_values("kappa")["condition"].tolist()   # ascending, so best is on top
     fig, (ax_k, ax_f) = plt.subplots(2, 1, figsize=(6.3, 5.6))
 
@@ -147,7 +147,7 @@ def fig_validity(cis: pd.DataFrame, bands: dict[str, float]) -> None:
         ax_k.axvline(value, ls=BAND_STYLE[band][0], lw=1.1, color="0.35")
     ax_k.set_xlim(cis["kappa_ci_low"].min() - 0.05, max(bands.values()) + 0.05)
     ax_k.set_xlabel("Cohen's κ against the gold standard")
-    ax_k.set_title("(a) agreement, against the published expert bands", loc="left", pad=6)
+    ax_k.set_title("(a) agreement, against the published expert values", loc="left", pad=6)
 
     forest(ax_f, cis, order, "macro_f1", "macro_f1_ci_low", "macro_f1_ci_high")
     ax_f.set_xlabel("macro F1")

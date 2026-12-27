@@ -34,7 +34,7 @@ because no pre-registered difference excludes zero.
 | DistilBERT, fine-tuned | fine-tuned | 0.777 (0.746–0.807) | 0.669 (0.623–0.712) |
 | VADER, sentence-level | lexicon | 0.513 (0.477–0.549) | 0.277 (0.224–0.330) |
 
-![Macro F1 and κ per condition with 95% CIs, against the two published expert bands](results/figures/fig1_validity.png)
+![Macro F1 and κ per condition with 95% CIs, against the two published expert values](results/figures/fig1_validity.png)
 
 - **No pre-registered difference excludes zero.** The analysis plan fixed six
   comparisons before computing any interval: fine-tuned vs. published model, LLM
@@ -43,8 +43,8 @@ because no pre-registered difference excludes zero.
   contain zero, and none reaches beyond ±0.05 in macro F1. With 803 instances the
   comparisons could detect differences of 0.03 to 0.05 in macro F1 with 80% power.
 - **LLMs match expert agreement across all examples, not on consolidated ones.**
-  Every LLM condition's κ interval contains the published all-examples band (0.72)
-  and lies below the consolidated band (0.93).
+  Every LLM condition's κ interval contains the published all-examples expert
+  value (0.72) and lies below the consolidated expert value (0.93).
 - **The lexicon baseline trails far behind.** VADER reaches macro F1 = 0.513 and
   κ = 0.277.
 - **LLM labels cost cents.** Labelling 1,000 instances cost $0.30 (GPT-5.6 Terra,
@@ -56,7 +56,7 @@ because no pre-registered difference excludes zero.
   0.829 on the full 1,146-instance devtest set; the paper reports 0.831.
 
 Full tables: `results/summary.md` lists every run on dev and test;
-`results/analysis/` holds the intervals, differences, band reads, cost table, and
+`results/analysis/` holds the intervals, differences, expert-value reads (`band_reads.csv`), cost table, and
 target slices; `results/error_analysis/`, `results/latency/` and
 `results/precision/` hold the error analysis, the timing summary and the
 detectable differences.
@@ -74,7 +74,7 @@ uv sync
 uv run pytest                                # 18 tests
 uv run python scripts/01_download_data.py    # fetch NewsMTSC, verify sha256 against the pinned commit
 uv run python scripts/99_compile_results.py  # recompute all metrics from the committed predictions
-uv run python scripts/06_analysis.py         # recompute CIs, differences, band reads, slices (seed 42)
+uv run python scripts/06_analysis.py         # recompute CIs, differences, expert-value reads, slices (seed 42)
 uv run python scripts/08_error_analysis.py   # recount the error analysis from the hand coding
 uv run python scripts/09_latency.py          # summarise the inference timings of the fine-tuned models
 uv run python scripts/10_detectable_difference.py  # smallest difference each comparison could detect
