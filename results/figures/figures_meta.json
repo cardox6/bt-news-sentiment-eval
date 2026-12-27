@@ -1,6 +1,6 @@
 {
-  "created_utc": "2026-08-04T13:39:02.119595+00:00",
-  "git_commit": "d987f4771dd2e9b20b94e648311f709410c447da",
+  "created_utc": "2026-12-27T09:33:47.664646+00:00",
+  "git_commit": "e59b7a2876a61036347bea3ea6366e0e583942fe",
   "matplotlib": "3.11.1",
   "sources": [
     "band_reads.csv",
