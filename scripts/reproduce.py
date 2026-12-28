@@ -87,7 +87,8 @@ def same_content(path: Path, before: bytes, after: bytes) -> bool:
         new_img = Image.open(BytesIO(after)).convert("RGBA")
         if old_img.size != new_img.size:
             return False
-        return ImageChops.difference(old_img, new_img).getbbox() is None
+        # getbbox() alone reads only the alpha channel of an RGBA image and misses colour changes.
+        return ImageChops.difference(old_img, new_img).getbbox(alpha_only=False) is None
     return before.replace(b"\r\n", b"\n") == after.replace(b"\r\n", b"\n")
 
 
