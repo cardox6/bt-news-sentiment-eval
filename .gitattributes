@@ -2,3 +2,6 @@
 # Prompt files are hashed into every LLM run's meta.json. LF everywhere keeps
 # those hashes identical on Windows, macOS and Linux checkouts.
 prompts/** text eol=lf
+# One sentence_id contains a line break. LF keeps it identical to the dataset on
+# Windows checkouts; with CRLF, 06_analysis.py cannot match it.
+results/runs/** text=auto eol=lf
