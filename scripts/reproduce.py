@@ -6,6 +6,7 @@ Works from any directory. Needs no API keys and no GPU; takes about a minute.
 Runs, in order:
 
     01_download_data.py    fetch the four dataset files, or sha256-verify them
+    11_fewshot_draw.py     redraw the few-shot exemplars, compare with prompts/
     02_eda.py              recount the splits            -> results/eda.json
     99_compile_results.py  recompute every run's metrics -> results/summary.{csv,md}
     06_analysis.py         recompute CIs, differences    -> results/analysis/
@@ -43,6 +44,7 @@ from PIL import Image, ImageChops
 REPO = Path(__file__).resolve().parents[1]
 STEPS = [
     "scripts/01_download_data.py",
+    "scripts/11_fewshot_draw.py",
     "scripts/02_eda.py",
     "scripts/99_compile_results.py",
     "scripts/06_analysis.py",
