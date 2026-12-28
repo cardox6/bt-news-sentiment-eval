@@ -1,9 +1,9 @@
-"""Pre-registered statistical analysis over the committed test runs.
+"""Statistical analysis, fixed in advance, over the committed test runs.
 
-Registered 2026-08-04, before any interval was computed. The set below was
+Fixed on 2026-08-04, before any interval was computed. The set below was
 fixed against the research questions, not against the results.
 
-Estimation: 95% bootstrap confidence intervals for macro F1 and Cohen's kappa,
+Estimation: 95% bootstrap confidence intervals for Cohen's kappa and macro F1,
 every test condition. Sentence-cluster bootstrap: the 747 test sentences are
 resampled with replacement, each drawn sentence bringing all of its instances,
 because instances within a sentence are not independent. B = 10,000, seed 42,
@@ -14,14 +14,17 @@ H1 band reads: each LLM condition's kappa interval against the published
 expert bands (kappa_C = 0.72 on all examples, 0.93 on consolidated ones),
 treated as fixed constants; no per-rater data exists to resample them.
 
-Paired differences (macro F1 and kappa), six, each tied to its question:
+Paired differences (kappa and macro F1), six, each tied to its question:
     ft_roberta   - grutsc_test      RQ4    gpt_fewshot5 - grutsc_test     RQ4
     ft_roberta   - gpt_fewshot5     RQ3    gpt_fewshot5 - gpt_zeroshot    RQ2
     claude_fewshot5 - claude_zeroshot  RQ2
     gpt_zeroshot    - claude_zeroshot  RQ2 (family difference)
-Multiplicity: six pre-registered intervals, count stated openly, no
+Multiplicity: six differences fixed in advance, count stated openly, no
 correction; borderline exclusions of zero are interpreted with restraint.
 Anything beyond this list is exploratory and must be labeled as such.
+
+The plan did not rank the two metrics. Kappa is primary and macro F1 secondary
+since 2026-12-28 (see src/bt_eval/metrics.py).
 
 Also produced, descriptive only: the single- vs multi-target slice, the
 per-instance prediction grid for the qualitative pass, and the H2 cost table.
@@ -220,7 +223,7 @@ def main() -> int:
         })
     pd.DataFrame(rows).to_csv(OUT / "cis_per_condition.csv", index=False)
 
-    # --- pre-registered paired differences
+    # --- paired differences fixed in advance
     rows = []
     for a, b_, rq in DIFFERENCES:
         for m, name in ((0, "macro_f1"), (1, "kappa")):
@@ -319,10 +322,10 @@ def main() -> int:
 
     # --- provenance
     (OUT / "analysis_meta.json").write_text(json.dumps({
-        "registered": "2026-08-04, comparisons fixed before intervals were computed",
+        "fixed_in_advance": "2026-08-04, comparisons fixed before intervals were computed",
         "B": B, "seed": SEED, "method": "sentence-cluster bootstrap, percentile 95% CIs",
         "robustness": "instance-level resampling, same B and seed",
-        "multiplicity": "six pre-registered differences, no correction, count stated",
+        "multiplicity": "six differences fixed in advance, no correction, count stated",
         "runs": {c: d.name for c, d in run_dirs.items()},
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "git_commit": git_commit(),
@@ -333,7 +336,7 @@ def main() -> int:
     for r in pd.read_csv(OUT / "cis_per_condition.csv").itertuples():
         print(f"{r.condition:18s} {r.macro_f1:.4f} [{r.macro_f1_ci_low:.4f}, {r.macro_f1_ci_high:.4f}]"
               f" | {r.kappa:.4f} [{r.kappa_ci_low:.4f}, {r.kappa_ci_high:.4f}]")
-    print("\n=== pre-registered differences ===")
+    print("\n=== differences fixed in advance ===")
     for r in pd.read_csv(OUT / "differences.csv").itertuples():
         mark = "EXCLUDES 0" if r.excludes_zero else "contains 0"
         print(f"{r.comparison:35s} {r.metric:8s} {r.point:+.4f} [{r.ci_low:+.4f}, {r.ci_high:+.4f}]  {mark}")

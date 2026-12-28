@@ -1,7 +1,8 @@
 """Aggregate every results/runs/<id>/predictions.csv into one seven-condition
 table (results/summary.csv + summary.md). Metrics recomputed here, uniformly,
 so no condition's numbers depend on the environment it ran in. Dev-split and
-sanity runs appear too; the split column and n keep them distinguishable."""
+sanity runs appear too; the split column and n keep them distinguishable.
+Rows are sorted by Cohen's kappa, the primary metric."""
 
 from __future__ import annotations
 
@@ -37,9 +38,9 @@ def main() -> int:
                 "family": meta.get("family", ""),
                 "split": meta.get("split", ""),
                 "n": m["n"],
+                "kappa": round(m["cohen_kappa_vs_gold"], 4),
                 "f1_macro": round(m["f1_macro"], 4),
                 "f1_pos_neg": round(m["f1_pos_neg"], 4),
-                "kappa": round(m["cohen_kappa_vs_gold"], 4),
                 "accuracy": round(m["accuracy"], 4),
                 "f1_weighted": round(m["f1_weighted"], 4),
                 "git_commit": (meta.get("git_commit") or "")[:8],
@@ -48,7 +49,7 @@ def main() -> int:
     if not rows:
         print("No runs found under results/runs/.")
         return 1
-    table = pd.DataFrame(rows).sort_values("f1_macro", ascending=False)
+    table = pd.DataFrame(rows).sort_values("kappa", ascending=False)
     table.to_csv("results/summary.csv", index=False)
     Path("results/summary.md").write_text(table.to_markdown(index=False), encoding="utf-8")
     print(table.to_string(index=False))

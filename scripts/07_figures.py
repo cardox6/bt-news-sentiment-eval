@@ -5,9 +5,9 @@ no number is typed here, so a figure cannot quietly drift from the analysis it
 illustrates. Rerun 06_analysis.py and the figures follow.
 
 Three figures, one per claim:
-    fig1_validity      per-condition macro F1 and kappa with 95% CIs, the
+    fig1_validity      per-condition kappa and macro F1 with 95% CIs, the
                        published expert values drawn on the kappa panel (H1)
-    fig2_differences   the six pre-registered paired differences against zero
+    fig2_differences   the six paired differences fixed in advance, against zero
     fig3_cost          cost per 1,000 instances against kappa (H2)
 
 Why the differences get a figure of their own: overlapping intervals in fig1 do
@@ -167,17 +167,17 @@ def fig_validity(cis: pd.DataFrame, bands: dict[str, float]) -> None:
 # ---------------------------------------------------------------- figure 2
 
 def fig_differences(diffs: pd.DataFrame) -> None:
-    """The six pre-registered differences, in the order they were registered."""
-    order = list(dict.fromkeys(diffs["comparison"]))          # registered order, not effect size
+    """The six differences fixed in advance, in the order the plan lists them."""
+    order = list(dict.fromkeys(diffs["comparison"]))          # plan order, not effect size
     fig, axes = plt.subplots(1, 2, figsize=(6.9, 2.9), sharey=True)
 
-    for ax, metric, xlabel in zip(axes, ("macro_f1", "kappa"),
-                                  ("difference in macro F1", "difference in κ")):
+    for ax, metric, xlabel in zip(axes, ("kappa", "macro_f1"),
+                                  ("difference in κ", "difference in macro F1")):
         sub = {r["comparison"]: r for r in rows(diffs.loc[diffs["metric"] == metric])}
         span = 0.0
         for i, comparison in enumerate(order):
             row = sub[comparison]
-            y = len(order) - 1 - i                            # first registered on top
+            y = len(order) - 1 - i                            # first in the plan on top
             ax.errorbar(
                 row["point"], y,
                 xerr=[[row["point"] - row["ci_low"]], [row["ci_high"] - row["point"]]],
@@ -201,7 +201,7 @@ def fig_differences(diffs: pd.DataFrame) -> None:
     axes[0].set_yticklabels(labels[::-1])
     axes[0].set_ylim(-0.7, len(order) - 0.3)
 
-    fig.suptitle("Pre-registered paired differences; every interval contains zero",
+    fig.suptitle("Paired differences fixed in advance; every interval contains zero",
                  x=0.02, ha="left", fontsize=9)
     fig.tight_layout(rect=(0, 0, 1, 0.95))
     save(fig, "fig2_differences")

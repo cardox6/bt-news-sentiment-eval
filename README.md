@@ -20,33 +20,35 @@ the analytical comparison.
 ## Results
 
 All conditions run on the 803-instance test split. Intervals are 95%
-sentence-cluster bootstrap CIs (B = 10,000, seed 42). The table bolds no row
-because no pre-registered difference excludes zero.
+sentence-cluster bootstrap CIs (B = 10,000, seed 42). Cohen's κ is the primary
+metric and macro F1 the secondary one; the table is sorted by κ. It bolds no row
+because no difference fixed in advance excludes zero.
 
-| Condition | Family | Macro F1 (95% CI) | κ (95% CI) |
+| Condition | Family | κ (95% CI) | Macro F1 (95% CI) |
 |---|---|---|---|
-| RoBERTa-base, fine-tuned | fine-tuned | 0.836 (0.809–0.862) | 0.758 (0.719–0.796) |
-| GRU-TSC *(published reference)* | reference | 0.830 (0.802–0.858) | 0.752 (0.712–0.792) |
-| GPT-5.6 Terra, 5-shot | LLM | 0.821 (0.794–0.848) | 0.726 (0.684–0.768) |
-| GPT-5.6 Terra, 0-shot | LLM | 0.813 (0.784–0.840) | 0.708 (0.666–0.750) |
-| Claude Sonnet 5, 5-shot | LLM | 0.791 (0.760–0.820) | 0.685 (0.642–0.728) |
-| Claude Sonnet 5, 0-shot | LLM | 0.790 (0.759–0.820) | 0.687 (0.643–0.730) |
-| DistilBERT, fine-tuned | fine-tuned | 0.777 (0.746–0.807) | 0.669 (0.623–0.712) |
-| VADER, sentence-level | lexicon | 0.513 (0.477–0.549) | 0.277 (0.224–0.330) |
+| RoBERTa-base, fine-tuned | fine-tuned | 0.758 (0.719–0.796) | 0.836 (0.809–0.862) |
+| GRU-TSC *(published reference)* | reference | 0.752 (0.712–0.792) | 0.830 (0.802–0.858) |
+| GPT-5.6 Terra, 5-shot | LLM | 0.726 (0.684–0.768) | 0.821 (0.794–0.848) |
+| GPT-5.6 Terra, 0-shot | LLM | 0.708 (0.666–0.750) | 0.813 (0.784–0.840) |
+| Claude Sonnet 5, 0-shot | LLM | 0.687 (0.643–0.730) | 0.790 (0.759–0.820) |
+| Claude Sonnet 5, 5-shot | LLM | 0.685 (0.642–0.728) | 0.791 (0.760–0.820) |
+| DistilBERT, fine-tuned | fine-tuned | 0.669 (0.623–0.712) | 0.777 (0.746–0.807) |
+| VADER, sentence-level | lexicon | 0.277 (0.224–0.330) | 0.513 (0.477–0.549) |
 
-![Macro F1 and κ per condition with 95% CIs, against the two published expert values](results/figures/fig1_validity.png)
+![κ and macro F1 per condition with 95% CIs, against the two published expert values](results/figures/fig1_validity.png)
 
-- **No pre-registered difference excludes zero.** The analysis plan fixed six
+- **No difference fixed in advance excludes zero.** The analysis plan fixed six
   comparisons before computing any interval: fine-tuned vs. published model, LLM
   vs. published model, fine-tuned vs. LLM, 5-shot vs. 0-shot for each LLM, and
   GPT vs. Claude at 0-shot. All twelve intervals (six comparisons, two metrics)
-  contain zero, and none reaches beyond ±0.05 in macro F1. With 803 instances the
-  comparisons could detect differences of 0.03 to 0.05 in macro F1 with 80% power.
+  contain zero, and none reaches beyond ±0.08 in κ or ±0.05 in macro F1. With 803
+  instances the comparisons could detect differences of 0.04 to 0.07 in κ and 0.03
+  to 0.05 in macro F1 with 80% power.
 - **LLMs match expert agreement across all examples, not on consolidated ones.**
   Every LLM condition's κ interval contains the published all-examples expert
   value (0.72) and lies below the consolidated expert value (0.93).
-- **The lexicon baseline trails far behind.** VADER reaches macro F1 = 0.513 and
-  κ = 0.277.
+- **The lexicon baseline trails far behind.** VADER reaches κ = 0.277 and
+  macro F1 = 0.513.
 - **LLM labels cost cents.** Labelling 1,000 instances cost $0.30 (GPT-5.6 Terra,
   0-shot) to $1.74 (Claude Sonnet 5, 5-shot). The fine-tuned models trained in
   about 10 minutes (DistilBERT) and 20 minutes (RoBERTa-base) on a free Colab GPU.
@@ -71,8 +73,9 @@ You need [uv](https://docs.astral.sh/uv/); it installs Python 3.11 if missing.
 git clone https://github.com/cardox6/bt-news-sentiment-eval.git
 cd bt-news-sentiment-eval
 uv sync
-uv run pytest                                # 18 tests
+uv run pytest                                # 19 tests
 uv run python scripts/01_download_data.py    # fetch NewsMTSC, verify sha256 against the pinned commit
+uv run python scripts/11_fewshot_draw.py     # redraw the few-shot exemplars, compare with the pinned file
 uv run python scripts/99_compile_results.py  # recompute all metrics from the committed predictions
 uv run python scripts/06_analysis.py         # recompute CIs, differences, expert-value reads, slices (seed 42)
 uv run python scripts/08_error_analysis.py   # recount the error analysis from the hand coding
@@ -80,8 +83,8 @@ uv run python scripts/09_latency.py          # summarise the inference timings o
 uv run python scripts/10_detectable_difference.py  # smallest difference each comparison could detect
 ```
 
-Every script after the download rewrites its outputs under `results/`. Run
-`git diff` afterwards: every CSV matches the committed version, and only the
+Every script from `99_compile_results.py` on rewrites its outputs under
+`results/`. Run `git diff` afterwards: every CSV matches the committed version, and only the
 timestamp and commit hash in `results/analysis/analysis_meta.json` change.
 `scripts/reproduce.py` runs these steps in one command and compares every output
 with the committed copy; CI runs it on every push.
@@ -109,8 +112,8 @@ zip; unzip them into `results/runs/`.
 
 The four LLM test runs cost $2.75 in total at August 2026 prices.
 `scripts/05_run_llm.py` and `prompts/README.md` document the development
-workflow: dev-split rounds, the prompt freeze, and the repeat-pass stability
-check.
+workflow: dev-split rounds, the adoption rule for template v2, the prompt freeze,
+and the repeat-pass stability check.
 
 ## Design
 
@@ -125,9 +128,9 @@ check.
   runs in its own environment because NewsSentiment pins `transformers<=4.24`,
   `torch<2.1`, and `python<3.12`.
 - **Decisions recorded where they execute.** The `scripts/06_analysis.py`
-  docstring holds the pre-registered statistical plan, fixed on 2026-08-04.
-  `src/bt_eval/llm.py` and `prompts/README.md` hold the LLM protocol and its dated
-  amendments. Each run's `meta.json` records its provenance.
+  docstring holds the statistical plan, fixed on 2026-08-04 before any interval was
+  computed. `src/bt_eval/llm.py` and `prompts/README.md` hold the LLM protocol and
+  its dated amendments. Each run's `meta.json` records its provenance.
 
 ## Data
 
@@ -152,7 +155,8 @@ and reports it on a 0–100 scale (83.1).
 - `src/bt_eval/`: loaders, metrics, run-folder contract, condition implementations
 - `scripts/`: numbered in order of use; `06` runs the statistical analysis, `07`
   draws the figures, `08` recounts the error analysis, `09` summarises the latency
-  runs, `10` computes the detectable differences, `99` compiles the metrics
+  runs, `10` computes the detectable differences, `11` redraws the few-shot
+  exemplars, `99` compiles the metrics
 - `prompts/`: versioned templates (v1 frozen, v2 kept as development evidence) and
   pinned exemplars
 - `configs/base.yaml`: seeds, paths, thresholds, pinned model IDs, published

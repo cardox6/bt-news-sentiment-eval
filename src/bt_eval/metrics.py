@@ -1,11 +1,15 @@
 """Uniform metrics for all seven conditions.
 
-Primary: F1m, which Hamborg & Donnay (2021) define as macro F1 over all three
+Primary: Cohen's kappa against the gold labels.
+Secondary: F1m, which Hamborg & Donnay (2021) define as macro F1 over all three
 classes ("macro F1 on all (F1m) and only the positive and negative classes
 (F1pn)"). F1pn is reported alongside, as in the paper; weighted F1 stays in
-the output as a diagnostic, not a headline. Secondary: Cohen's kappa against
-the gold labels and per-class P/R/F1. The published reference F1m = 83.1
-(GRU-TSC) was computed on the full devtest set, not the 803-instance test split.
+the output as a diagnostic, not a headline, next to per-class P/R/F1. The
+published reference F1m = 83.1 (GRU-TSC) was computed on the full devtest set,
+not the 803-instance test split.
+
+Changed 2026-12-28: this docstring listed F1m as primary and kappa as secondary
+until then. Every run reports both, and no computed value changed.
 """
 
 from __future__ import annotations
