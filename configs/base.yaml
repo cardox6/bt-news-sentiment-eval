@@ -31,11 +31,12 @@ llm:
   max_output_tokens: 64
   # Checkpoints pinned 2026-07-29: the balanced tier of each provider's current
   # family, the role GPT-4o and Claude Sonnet held when the comparison was designed.
-  # Prices per MTok in/out (verified against the official pricing pages that day),
-  # for the H2 cost table:
-  #   gpt-5.6-terra:   $1.25 / $7.50
-  #   claude-sonnet-5: $2 / $10 introductory through 2026-08-31 (list $3 / $15);
-  #   the cost table reports the billed price and notes the list price.
+  # Prices per MTok in/out for the H2 cost table, corrected 2026-12-28:
+  #   gpt-5.6-terra:   $2 / $12, set by OpenAI on 2026-07-30 ($2.50 / $15 before);
+  #                    matches OpenAI's cost export for 2026-08-02 and 2026-08-03.
+  #   claude-sonnet-5: $2 / $10, made permanent by Anthropic on 2026-08-10; the
+  #                    $3 / $15 announced for 2026-09-01 never took effect
+  #                    (changelog on anthropic.com/news/claude-sonnet-5).
   openai_model: "gpt-5.6-terra"
   anthropic_model: "claude-sonnet-5"
 

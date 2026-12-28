@@ -49,7 +49,7 @@ because no difference fixed in advance excludes zero.
   value (0.72) and lies below the consolidated expert value (0.93).
 - **The lexicon baseline trails far behind.** VADER reaches κ = 0.277 and
   macro F1 = 0.513.
-- **LLM labels cost cents.** Labelling 1,000 instances cost $0.30 (GPT-5.6 Terra,
+- **LLM labels cost cents.** Labelling 1,000 instances cost $0.47 (GPT-5.6 Terra,
   0-shot) to $1.74 (Claude Sonnet 5, 5-shot). The fine-tuned models trained in
   about 10 minutes (DistilBERT) and 20 minutes (RoBERTa-base) on a free Colab GPU.
   On that GPU they label one instance in 5 to 9 ms, against about 1 s (GPT) and
@@ -110,7 +110,7 @@ For DistilBERT and RoBERTa-base, open `notebooks/finetune_newsmtsc.ipynb` in
 Colab on a free T4 GPU and run all cells. The notebook exports run folders as a
 zip; unzip them into `results/runs/`.
 
-The four LLM test runs cost $2.75 in total at August 2026 prices.
+The four LLM test runs cost $3.19 in total at August 2026 prices.
 `scripts/05_run_llm.py` and `prompts/README.md` document the development
 workflow: dev-split rounds, the adoption rule for template v2, the prompt freeze,
 and the repeat-pass stability check.

@@ -66,10 +66,13 @@ DIFFERENCES = [  # (a, b, research question) -> CI of metric(a) - metric(b)
 LLM_CONDITIONS = ["gpt_zeroshot", "gpt_fewshot5", "claude_zeroshot", "claude_fewshot5"]
 BANDS = {"expert_all": 0.72, "expert_consolidated": 0.93}
 
-# Prices per MTok in/out as pinned in configs/base.yaml (verified 2026-07-29).
-# Claude billed at introductory pricing through 2026-08-31; list price kept for the table.
-PRICES_BILLED = {"gpt-5.6-terra": (1.25, 7.50), "claude-sonnet-5": (2.00, 10.00)}
-PRICES_LIST = {"gpt-5.6-terra": (1.25, 7.50), "claude-sonnet-5": (3.00, 15.00)}
+# Prices per MTok in/out, corrected 2026-12-28 (GPT was entered as $1.25 / $7.50).
+# gpt-5.6-terra: $2 / $12, set by OpenAI on 2026-07-30 ($2.50 / $15 before). OpenAI's cost
+#   export shows $0.50066 for 2026-08-02 and $1.950768 for 2026-08-03; the tokens of the
+#   committed GPT runs give both amounts exactly at this price.
+# claude-sonnet-5: $2 / $10, made permanent by Anthropic on 2026-08-10; the $3 / $15 announced
+#   for 2026-09-01 never took effect (changelog on anthropic.com/news/claude-sonnet-5).
+PRICES_BILLED = {"gpt-5.6-terra": (2.00, 12.00), "claude-sonnet-5": (2.00, 10.00)}
 
 
 # ---------------------------------------------------------------- loading
@@ -296,15 +299,12 @@ def main() -> int:
         t_in, t_out = meta["tokens_in_total"], meta["tokens_out_total"]
         p_in, p_out = PRICES_BILLED[model]
         usd = t_in / 1e6 * p_in + t_out / 1e6 * p_out
-        l_in, l_out = PRICES_LIST[model]
-        usd_list = t_in / 1e6 * l_in + t_out / 1e6 * l_out
         calls = pd.read_csv(run_dirs[c] / "calls.csv")
         lat = calls.loc[calls["cache_hit"] == 0, "latency_ms"].dropna()
         rows.append({
             "condition": c, "model": model, "n": len(ids),
             "tokens_in": t_in, "tokens_out": t_out,
             "usd_billed": round(usd, 4), "usd_per_1k_billed": round(usd / len(ids) * 1000, 4),
-            "usd_list": round(usd_list, 4),
             "latency_ms_p50": float(lat.quantile(0.50)), "latency_ms_p95": float(lat.quantile(0.95)),
         })
     for c in ("ft_distilbert", "ft_roberta"):

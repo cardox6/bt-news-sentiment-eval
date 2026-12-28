@@ -196,14 +196,13 @@ def fig_differences(diffs: pd.DataFrame) -> None:
     questions = dict(zip(diffs["comparison"], diffs["question"]))
     for comparison in order:
         a, b = comparison.split(" - ")
-        labels.append(f"{SHORT[a]} − {SHORT[b]}  ({questions[comparison]})")
+        question = questions[comparison].removesuffix("-family")   # the CSV marks the family contrast
+        labels.append(f"{SHORT[a]} − {SHORT[b]}  ({question})")
     axes[0].set_yticks(range(len(order)))
     axes[0].set_yticklabels(labels[::-1])
     axes[0].set_ylim(-0.7, len(order) - 0.3)
 
-    fig.suptitle("Paired differences fixed in advance; every interval contains zero",
-                 x=0.02, ha="left", fontsize=9)
-    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    fig.tight_layout()
     save(fig, "fig2_differences")
 
 
@@ -229,7 +228,6 @@ def fig_cost(cis: pd.DataFrame, cost: pd.DataFrame) -> None:
     x = 0 tick; jittering them sideways would imply a price they do not have.
     """
     merged = cost.merge(cis, on="condition")
-    merged["usd_list_per_1k"] = merged["usd_list"] / merged["n"] * 1000
     free = merged.loc[merged["usd_per_1k_billed"] == 0].sort_values("kappa")
     priced = merged.loc[merged["usd_per_1k_billed"] > 0]
 
@@ -258,19 +256,11 @@ def fig_cost(cis: pd.DataFrame, cost: pd.DataFrame) -> None:
         colour, marker = FAMILY[DISPLAY[row["condition"]][1]]
         x = row["usd_per_1k_billed"]
         k, k_lo, k_hi = row["kappa"], row["kappa_ci_low"], row["kappa_ci_high"]
-        # Claude ran on introductory pricing; the segment reaches its list price.
-        # Compared on the unrounded totals: the per-1k columns are rounded to four
-        # decimals, which makes GPT's identical prices differ by a hair.
-        if pd.notna(row["usd_list"]) and row["usd_list"] > row["usd_billed"]:
-            ax_paid.plot([x, row["usd_list_per_1k"]], [k, k],
-                         color=colour, lw=1.0, alpha=0.55, zorder=1)
-            ax_paid.plot([row["usd_list_per_1k"]], [k], marker=marker, color=colour,
-                         markersize=4, markerfacecolor="white", markeredgewidth=1.0, zorder=2)
         ax_paid.errorbar(x, k, yerr=[[k - k_lo], [k_hi - k]],
                          fmt=marker, color=colour, markersize=5, capsize=2.5,
                          elinewidth=1.1, markeredgewidth=0, zorder=3)
         label_point(ax_paid, x, k_lo, k_hi, SHORT[row["condition"]], LABEL_ABOVE[row["condition"]])
-    ax_paid.set_xlim(0.02, merged["usd_list_per_1k"].max() * 1.12)
+    ax_paid.set_xlim(0.02, merged["usd_per_1k_billed"].max() * 1.12)
     ax_paid.set_xlabel("cost per 1,000 instances (USD, as billed)", labelpad=6)
     ax_paid.set_title("billed per call", fontsize=8, color="0.35", pad=4)
 
@@ -279,14 +269,7 @@ def fig_cost(cis: pd.DataFrame, cost: pd.DataFrame) -> None:
         ax.set_axisbelow(True)
     ax_free.set_ylim(merged["kappa_ci_low"].min() - 0.04, merged["kappa_ci_high"].max() + 0.075)
 
-    fig.suptitle("Cost against agreement, 803 test instances", x=0.02, ha="left", fontsize=9)
-    fig.subplots_adjust(top=0.86, bottom=0.20, left=0.11, right=0.99)
-    fig.text(0.005, -0.13,
-             "Left: VADER and GRU-TSC run on a local CPU; the fine-tuned models were trained once "
-             "on the Colab free tier,\nso their marginal cost is zero and the one-off GPU-seconds "
-             "are noted instead. Right: the filled marker is what\nthis thesis was billed, the "
-             "open marker the Claude list price that applies from 1 September 2026.",
-             fontsize=7, color="0.3")
+    fig.subplots_adjust(top=0.93, bottom=0.16, left=0.11, right=0.99)
     save(fig, "fig3_cost")
 
 
