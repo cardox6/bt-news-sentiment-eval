@@ -1,10 +1,10 @@
 {
-  "registered": "2026-08-04, comparisons fixed before intervals were computed",
+  "fixed_in_advance": "2026-08-04, comparisons fixed before intervals were computed",
   "B": 10000,
   "seed": 42,
   "method": "sentence-cluster bootstrap, percentile 95% CIs",
   "robustness": "instance-level resampling, same B and seed",
-  "multiplicity": "six pre-registered differences, no correction, count stated",
+  "multiplicity": "six differences fixed in advance, no correction, count stated",
   "runs": {
     "claude_fewshot5": "claude_fewshot5_20260803T145845Z",
     "claude_zeroshot": "claude_zeroshot_20260803T142800Z",
@@ -15,6 +15,6 @@
     "grutsc_test": "grutsc_test_20260729T121001Z",
     "vader_sentence": "vader_sentence_20260729T113046Z"
   },
-  "created_utc": "2026-08-04T09:19:21.405531+00:00",
-  "git_commit": "73d7e688cc2c38c920da10fccb5fa3b143aa4ebe"
+  "created_utc": "2026-12-28T16:49:47.728063+00:00",
+  "git_commit": "a60159df164b287a7e54303a2acf7e6fc6856733"
 }
