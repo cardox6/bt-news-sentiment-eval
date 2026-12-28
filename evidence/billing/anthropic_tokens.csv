@@ -1,0 +1,4 @@
+date_utc,model,input_tokens,output_tokens
+2026-07-29,claude-sonnet-5,3288,112
+2026-08-02,claude-sonnet-5,390905,7854
+2026-08-03,claude-sonnet-5,1529179,29879

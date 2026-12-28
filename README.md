@@ -87,7 +87,8 @@ Every script from `99_compile_results.py` on rewrites its outputs under
 `results/`. Run `git diff` afterwards: every CSV matches the committed version, and only the
 timestamp and commit hash in `results/analysis/analysis_meta.json` change.
 `scripts/reproduce.py` runs these steps in one command and compares every output
-with the committed copy; CI runs it on every push.
+with the committed copy; CI runs it on every push. It also checks the LLM costs
+against the providers' usage exports; see [`evidence/billing/README.md`](evidence/billing/README.md).
 
 ### Regenerate the predictions
 
