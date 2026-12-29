@@ -99,7 +99,7 @@ Each condition writes a new run folder under `results/runs/`.
 uv run python scripts/03_run_vader.py
 
 # GRU-TSC, throwaway environment (NewsSentiment pins old torch and transformers)
-uv run --no-project --python 3.11 --with NewsSentiment --with "numpy<2" \
+uv run --no-project --python 3.11 --with "NewsSentiment==1.2.28" --with "numpy<2" \
   python scripts/04_reproduce_grutsc.py
 
 # LLMs: copy .env.example to .env and add OPENAI_API_KEY and ANTHROPIC_API_KEY,

@@ -15,8 +15,10 @@ python<3.12, which conflict with the main environment. Run it in a throwaway env
 
     uv run --no-project --python 3.11 --with "NewsSentiment==1.2.28" --with "numpy<2" python scripts/04_reproduce_grutsc.py
 
-1.2.28 is the release the committed GRU-TSC runs used. Each run records the
-NewsSentiment, torch, transformers and numpy versions it ran with in meta.json.
+The two committed runs (2026-07-29) record only the Python version, 3.11.15. They
+installed NewsSentiment without a version pin; 1.2.28 was the newest release then,
+as it had been since 2023-12-20. Runs made with this script since 2026-12-17 also
+record the NewsSentiment, torch, transformers and numpy versions in meta.json.
 
 First run downloads the ~500 MB model; expect roughly a second per instance on
 CPU, so both sets together are ~30 minutes. Only stdlib + NewsSentiment's own
