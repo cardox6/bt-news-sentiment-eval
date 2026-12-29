@@ -224,7 +224,7 @@ def fig_cost(cis: pd.DataFrame, cost: pd.DataFrame) -> None:
     """H2: what each condition costs to run against how well it agrees.
 
     Two panels rather than one, because cost here is not one continuous scale.
-    Four conditions have no marginal cost at all and would pile up on a single
+    Four conditions carry no per-instance charge and would pile up on a single
     x = 0 tick; jittering them sideways would imply a price they do not have.
     """
     merged = cost.merge(cis, on="condition")
@@ -249,7 +249,7 @@ def fig_cost(cis: pd.DataFrame, cost: pd.DataFrame) -> None:
     ax_free.set_xticklabels([SHORT[c] for c in free["condition"]], rotation=30, ha="right",
                             fontsize=7.5)
     ax_free.set_xlim(-0.7, len(free) - 0.3)
-    ax_free.set_title("no marginal cost", fontsize=8, color="0.35", pad=4)
+    ax_free.set_title("no per-instance charge", fontsize=8, color="0.35", pad=4)
     ax_free.set_ylabel("Cohen's κ")
 
     for row in rows(priced):
