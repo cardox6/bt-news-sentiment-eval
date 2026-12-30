@@ -1,4 +1,4 @@
-# Validating LLM sentiment annotation on political news
+# Validating LLM Annotation of Target-Dependent Sentiment in Political News Against Expert Inter-Coder Agreement
 
 > **Finding:** Current LLMs label sentiment toward political actors in news about
 > as well as a fine-tuned transformer, and about as well as expert coders agree
@@ -8,7 +8,7 @@
 Bachelor's thesis by Matias Cardone, CODE University of Applied Sciences, Berlin.
 
 This repository holds the evaluation pipeline and every prediction behind the
-thesis. It scores seven annotation conditions on the same 803 expert-labelled
+thesis. It scores seven annotation conditions on the same 803 crowd-labelled
 instances from the NewsMTSC test split (Hamborg & Donnay, 2021): a lexicon
 (VADER), two fine-tuned transformers (DistilBERT, RoBERTa-base), and two LLMs
 (GPT-5.6 Terra, Claude Sonnet 5), each zero-shot and 5-shot. It also reproduces
@@ -36,6 +36,15 @@ because no difference fixed in advance excludes zero.
 | VADER, sentence-level | lexicon | 0.277 (0.224–0.330) | 0.513 (0.477–0.549) |
 
 ![κ and macro F1 per condition with 95% CIs, against the two published expert values](results/figures/fig1_validity.png)
+
+**Figure 1.** Agreement with the gold labels on the 803-instance test split, by
+condition, ordered by κ: (a) Cohen's κ, (b) macro F1. Points are estimates and bars
+are 95% sentence-cluster bootstrap intervals (B = 10,000, seed 42, 747 sentences
+resampled). In panel (a), dotted and dashed lines mark the published expert
+inter-coder values, κ<sub>C</sub> = 0.72 across all examples and κ<sub>C</sub> = 0.93
+across consolidated examples (Hamborg and Donnay, 2021). Marker shape distinguishes
+method family for black-and-white reading. Four-decimal values in
+[`results/analysis/cis_per_condition.csv`](results/analysis/cis_per_condition.csv).
 
 - **No difference fixed in advance excludes zero.** The analysis plan fixed six
   comparisons before computing any interval: fine-tuned vs. published model, LLM
@@ -76,19 +85,24 @@ uv sync
 uv run pytest                                # 19 tests
 uv run python scripts/01_download_data.py    # fetch NewsMTSC, verify sha256 against the pinned commit
 uv run python scripts/11_fewshot_draw.py     # redraw the few-shot exemplars, compare with the pinned file
+uv run python scripts/12_billing_check.py    # compare the LLM runs' tokens and prices with the providers' usage exports
 uv run python scripts/99_compile_results.py  # recompute all metrics from the committed predictions
 uv run python scripts/06_analysis.py         # recompute CIs, differences, expert-value reads, slices (seed 42)
+uv run python scripts/07_figures.py          # redraw the three figures from the analysis outputs
 uv run python scripts/08_error_analysis.py   # recount the error analysis from the hand coding
 uv run python scripts/09_latency.py          # summarise the inference timings of the fine-tuned models
 uv run python scripts/10_detectable_difference.py  # smallest difference each comparison could detect
 ```
 
 Every script from `99_compile_results.py` on rewrites its outputs under
-`results/`. Run `git diff` afterwards: every CSV matches the committed version, and only the
-timestamp and commit hash in `results/analysis/analysis_meta.json` change.
-`scripts/reproduce.py` runs these steps in one command and compares every output
-with the committed copy; CI runs it on every push. It also checks the LLM costs
-against the providers' usage exports; see [`evidence/billing/README.md`](evidence/billing/README.md).
+`results/`. Run `git diff` afterwards: every CSV matches the committed version, and
+only the timestamp and commit hash change in `results/analysis/analysis_meta.json`
+and `results/figures/figures_meta.json`. The figure files can differ in their bytes
+across platforms, although they show the same data.
+
+`scripts/reproduce.py` runs these steps in one command and compares the outputs with
+the committed copies, the PNG figures pixel by pixel; CI runs it on every push.
+[`evidence/billing/README.md`](evidence/billing/README.md) explains the billing check.
 
 ### Regenerate the predictions
 
@@ -157,7 +171,8 @@ and reports it on a 0–100 scale (83.1).
 - `scripts/`: numbered in order of use; `06` runs the statistical analysis, `07`
   draws the figures, `08` recounts the error analysis, `09` summarises the latency
   runs, `10` computes the detectable differences, `11` redraws the few-shot
-  exemplars, `99` compiles the metrics
+  exemplars, `12` checks the LLM costs against the billing evidence, `99` compiles
+  the metrics; `reproduce.py` runs every check in one command
 - `prompts/`: versioned templates (v1 frozen, v2 kept as development evidence) and
   pinned exemplars
 - `configs/base.yaml`: seeds, paths, thresholds, pinned model IDs, published
@@ -167,6 +182,8 @@ and reports it on a 0–100 scale (83.1).
   `results/error_analysis/`: the hand-coded error types and the counts derived from them;
   `results/latency/`: per-instance inference timings of the fine-tuned models;
   `results/precision/`: the smallest difference each comparison could detect
+- `evidence/billing/`: the providers' token and cost exports, trimmed to the days
+  with usage
 - `notebooks/`: the Colab notebooks for fine-tuning and for timing inference;
   `data/`: dataset files (gitignored)
 - `tests/`: schema, metric, and prompt-protocol tests
