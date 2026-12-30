@@ -36,7 +36,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
-from matplotlib.ticker import MaxNLocator
+from matplotlib.ticker import FuncFormatter, MaxNLocator
 
 matplotlib.use("Agg")
 
@@ -83,11 +83,11 @@ plt.rcParams.update({
     "savefig.dpi": 300,
     "savefig.bbox": "tight",
     "font.size": 9,
-    "axes.titlesize": 9,
-    "axes.labelsize": 9,
-    "xtick.labelsize": 8,
-    "ytick.labelsize": 8,
-    "legend.fontsize": 7.5,
+    "axes.titlesize": 10,
+    "axes.labelsize": 10,
+    "xtick.labelsize": 9,
+    "ytick.labelsize": 9,
+    "legend.fontsize": 9,
     "axes.spines.top": False,
     "axes.spines.right": False,
     "pdf.fonttype": 42,   # embed TrueType; some submission portals reject Type 3
@@ -140,13 +140,13 @@ def forest(ax, frame: pd.DataFrame, order: list[str], value: str, lo: str, hi: s
 def fig_validity(cis: pd.DataFrame, bands: dict[str, float]) -> None:
     """H1: where each condition lands, and where the expert values cut through."""
     order = cis.sort_values("kappa")["condition"].tolist()   # ascending, so best is on top
-    fig, (ax_k, ax_f) = plt.subplots(2, 1, figsize=(6.3, 5.6))
+    fig, (ax_k, ax_f) = plt.subplots(2, 1, figsize=(5.7, 5.6))
 
     forest(ax_k, cis, order, "kappa", "kappa_ci_low", "kappa_ci_high")
     for band, value in bands.items():
         ax_k.axvline(value, ls=BAND_STYLE[band][0], lw=1.1, color="0.35")
     ax_k.set_xlim(cis["kappa_ci_low"].min() - 0.05, max(bands.values()) + 0.05)
-    ax_k.set_xlabel("Cohen's κ against the gold standard")
+    ax_k.set_xlabel("Cohen's κ against the gold labels")
     ax_k.set_title("(a) agreement, against the published expert values", loc="left", pad=6)
 
     forest(ax_f, cis, order, "macro_f1", "macro_f1_ci_low", "macro_f1_ci_high")
@@ -157,10 +157,9 @@ def fig_validity(cis: pd.DataFrame, bands: dict[str, float]) -> None:
                for fam, (c, m) in FAMILY.items()]
     handles += [Line2D([], [], color="0.35", ls=BAND_STYLE[b][0], lw=1.1,
                        label=f"{BAND_STYLE[b][1]} ({v})") for b, v in bands.items()]
-    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.55, -0.045),
+    fig.tight_layout(rect=(0, 0.08, 1, 1))
+    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.55, 0),
                ncol=3, frameon=False)
-
-    fig.tight_layout()
     save(fig, "fig1_validity")
 
 
@@ -169,7 +168,7 @@ def fig_validity(cis: pd.DataFrame, bands: dict[str, float]) -> None:
 def fig_differences(diffs: pd.DataFrame) -> None:
     """The six differences fixed in advance, in the order the plan lists them."""
     order = list(dict.fromkeys(diffs["comparison"]))          # plan order, not effect size
-    fig, axes = plt.subplots(1, 2, figsize=(6.9, 2.9), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(5.7, 3.2), sharey=True)
 
     for ax, metric, xlabel in zip(axes, ("kappa", "macro_f1"),
                                   ("difference in κ", "difference in macro F1")):
@@ -188,6 +187,8 @@ def fig_differences(diffs: pd.DataFrame) -> None:
         ax.axvline(0, color="#D55E00", lw=1.1)
         ax.set_xlim(-span * 1.2, span * 1.2)
         ax.xaxis.set_major_locator(MaxNLocator(nbins=4))   # the default crowds the tick labels
+        ax.xaxis.set_major_formatter(FuncFormatter(
+            lambda v, _: "0" if abs(v) < 1e-9 else f"{v:g}".replace("-", "\u2212")))
         ax.set_xlabel(xlabel)
         ax.grid(axis="x", color="0.9", lw=0.6)
         ax.set_axisbelow(True)
@@ -210,14 +211,14 @@ def fig_differences(diffs: pd.DataFrame) -> None:
 
 # Which side of its interval each label sits on, readability only: the four
 # priced conditions are close enough in cost that same-side labels collide.
-LABEL_ABOVE = {"gpt_zeroshot": False, "gpt_fewshot5": True,
+LABEL_ABOVE = {"gpt_zeroshot": True, "gpt_fewshot5": True,
                "claude_zeroshot": False, "claude_fewshot5": True}
 
 
 def label_point(ax, x: float, lo: float, hi: float, text: str, above: bool) -> None:
     """Condition name clear of its own error bar, on the side that has room."""
     ax.text(x, (hi + 0.012) if above else (lo - 0.012), text, ha="center",
-            va="bottom" if above else "top", fontsize=7.5)
+            va="bottom" if above else "top", fontsize=9)
 
 
 def fig_cost(cis: pd.DataFrame, cost: pd.DataFrame) -> None:
@@ -232,7 +233,7 @@ def fig_cost(cis: pd.DataFrame, cost: pd.DataFrame) -> None:
     priced = merged.loc[merged["usd_per_1k_billed"] > 0]
 
     fig, (ax_free, ax_paid) = plt.subplots(
-        1, 2, figsize=(6.6, 3.7), sharey=True,
+        1, 2, figsize=(5.7, 3.7), sharey=True,
         gridspec_kw={"width_ratios": [1, 2.3], "wspace": 0.07},
     )
 
@@ -244,12 +245,12 @@ def fig_cost(cis: pd.DataFrame, cost: pd.DataFrame) -> None:
                          elinewidth=1.1, markeredgewidth=0)
         if pd.notna(row["gpu_seconds_train"]):
             ax_free.text(i, k_hi + 0.012, f"{row['gpu_seconds_train']:,.0f}\nGPU-s",
-                         ha="center", va="bottom", fontsize=6.5, color="0.35")
+                         ha="center", va="bottom", fontsize=9, color="0.2")
     ax_free.set_xticks(range(len(free)))
     ax_free.set_xticklabels([SHORT[c] for c in free["condition"]], rotation=30, ha="right",
-                            fontsize=7.5)
+                            fontsize=9)
     ax_free.set_xlim(-0.7, len(free) - 0.3)
-    ax_free.set_title("no per-instance charge", fontsize=8, color="0.35", pad=4)
+    ax_free.set_title("no per-instance charge", fontsize=9, color="0.2", pad=4)
     ax_free.set_ylabel("Cohen's κ")
 
     for row in rows(priced):
@@ -262,12 +263,12 @@ def fig_cost(cis: pd.DataFrame, cost: pd.DataFrame) -> None:
         label_point(ax_paid, x, k_lo, k_hi, SHORT[row["condition"]], LABEL_ABOVE[row["condition"]])
     ax_paid.set_xlim(0.02, merged["usd_per_1k_billed"].max() * 1.12)
     ax_paid.set_xlabel("cost per 1,000 instances (USD, as billed)", labelpad=6)
-    ax_paid.set_title("billed per call", fontsize=8, color="0.35", pad=4)
+    ax_paid.set_title("billed per call", fontsize=9, color="0.2", pad=4)
 
     for ax in (ax_free, ax_paid):
         ax.grid(axis="y", color="0.9", lw=0.6)
         ax.set_axisbelow(True)
-    ax_free.set_ylim(merged["kappa_ci_low"].min() - 0.04, merged["kappa_ci_high"].max() + 0.075)
+    ax_free.set_ylim(merged["kappa_ci_low"].min() - 0.04, merged["kappa_ci_high"].max() + 0.1)
 
     fig.subplots_adjust(top=0.93, bottom=0.16, left=0.11, right=0.99)
     save(fig, "fig3_cost")
